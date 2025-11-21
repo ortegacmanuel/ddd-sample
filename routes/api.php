@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Apps\Api\Internal\InternalController;
 use Apps\Api\RestaurantClient\RestaurantClientController;
+use Apps\Api\Restaurant\RestaurantController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -15,5 +16,7 @@ Route::middleware('machine.token')->group(function () {
     // RestaurantClient endpoints
     Route::post('/restaurant-client/insertBulk', [RestaurantClientController::class, 'insertBulk']);
     Route::post('/restaurant-client/create', [RestaurantClientController::class, 'create']);
+
+    Route::post('/restaurant/create', [RestaurantController::class, 'create']);
 
 });
