@@ -1,0 +1,1258 @@
+{
+  "slices": [
+    {
+      "id": "slice-1-create-restaurant",
+      "status": "Created",
+      "index": 1,
+      "title": "Create Restaurant",
+      "context": "External system creates a new restaurant in the CRM by providing restaurant identification (app + appRestaurantId) and name. Restaurant is created with default INACTIVE status unless explicitly specified.",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-create-restaurant",
+          "title": "Create Restaurant",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Commands\\Create\\CreateRestaurantCommand - Handler: CreateRestaurantHandler",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "optional": false
+            },
+            {
+              "name": "appRestaurantId",
+              "type": "Custom",
+              "example": {
+                "app": "cover-manager",
+                "id": "rest-12345"
+              },
+              "optional": false,
+              "subfields": [
+                {
+                  "name": "app",
+                  "type": "String",
+                  "example": "cover-manager"
+                },
+                {
+                  "name": "id",
+                  "type": "String",
+                  "example": "rest-12345"
+                }
+              ]
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "example": "La Bella Italia Restaurant",
+              "optional": false
+            }
+          ],
+          "aggregate": "Restaurant",
+          "createsAggregate": true,
+          "apiEndpoint": "POST /api/restaurant/create (not yet implemented)",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-created",
+              "type": "OUTBOUND",
+              "title": "Restaurant Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-created",
+          "title": "Restaurant Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantCreatedEvent - Triggered when a new restaurant is successfully created in the system",
+          "fields": [
+            {
+              "name": "relatedId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "optional": false
+            },
+            {
+              "name": "occurredOn",
+              "type": "Int",
+              "example": 1700000000,
+              "optional": false,
+              "technicalAttribute": true
+            },
+            {
+              "name": "userId",
+              "type": "Int",
+              "example": null,
+              "optional": true,
+              "technicalAttribute": true
+            },
+            {
+              "name": "initiator",
+              "type": "String",
+              "example": null,
+              "optional": true,
+              "technicalAttribute": true
+            }
+          ],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "cmd-create-restaurant",
+              "type": "INBOUND",
+              "title": "Create Restaurant",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [
+        {
+          "id": "tbl-restaurants",
+          "title": "crm_restaurants",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true
+            },
+            {
+              "name": "app",
+              "type": "String",
+              "example": "cover-manager"
+            },
+            {
+              "name": "app_restaurant_id",
+              "type": "String",
+              "example": "rest-12345"
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "example": "La Bella Italia Restaurant"
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "example": "inactive"
+            },
+            {
+              "name": "created_at",
+              "type": "DateTime",
+              "example": "2024-01-15 10:30:00"
+            },
+            {
+              "name": "updated_at",
+              "type": "DateTime",
+              "example": "2024-01-15 10:30:00"
+            }
+          ]
+        }
+      ],
+      "specifications": [
+        {
+          "id": "spec-create-restaurant-default-status",
+          "title": "Restaurant is created with INACTIVE status by default",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-1",
+              "title": "No existing restaurant",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "fields": [],
+              "linkedId": "",
+              "examples": []
+            }
+          ],
+          "when": [
+            {
+              "id": "spec-when-1",
+              "title": "Create Restaurant",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "cmd-create-restaurant",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000"
+                },
+                {
+                  "name": "appRestaurantId",
+                  "type": "Custom",
+                  "example": {
+                    "app": "cover-manager",
+                    "id": "rest-12345"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia"
+                }
+              ],
+              "examples": [
+                {
+                  "id": "550e8400-e29b-41d4-a716-446655440000",
+                  "appRestaurantId": {
+                    "app": "cover-manager",
+                    "id": "rest-12345"
+                  },
+                  "name": "La Bella Italia"
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-1",
+              "title": "Restaurant Created",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 3,
+              "linkedId": "evt-restaurant-created",
+              "fields": [
+                {
+                  "name": "relatedId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000"
+                },
+                {
+                  "name": "status",
+                  "type": "String",
+                  "example": "inactive"
+                }
+              ],
+              "examples": [
+                {
+                  "relatedId": "550e8400-e29b-41d4-a716-446655440000",
+                  "status": "inactive"
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: When no status is provided during restaurant creation, the system defaults to INACTIVE status. This ensures restaurants are not accidentally made active before proper configuration."
+            }
+          ],
+          "linkedId": "slice-1-create-restaurant"
+        },
+        {
+          "id": "spec-create-restaurant-name-trimmed",
+          "title": "Restaurant name is automatically trimmed",
+          "vertical": false,
+          "given": [],
+          "when": [
+            {
+              "id": "spec-when-2",
+              "title": "Create Restaurant with whitespace in name",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "cmd-create-restaurant",
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "  La Bella Italia  "
+                }
+              ],
+              "examples": [
+                {
+                  "name": "  La Bella Italia  "
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-2",
+              "title": "Restaurant stored with trimmed name",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "evt-restaurant-created",
+              "fields": [
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia"
+                }
+              ],
+              "examples": [
+                {
+                  "name": "La Bella Italia"
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Restaurant names are automatically trimmed to remove leading and trailing whitespace for data consistency."
+            }
+          ],
+          "linkedId": "slice-1-create-restaurant"
+        }
+      ],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    },
+    {
+      "id": "slice-2-view-restaurant-by-id",
+      "status": "Created",
+      "index": 2,
+      "title": "View Restaurant By ID",
+      "context": "Retrieve restaurant information by internal UUID for display or processing. Throws exception if restaurant not found.",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [
+        {
+          "id": "evt-restaurant-created",
+          "title": "Restaurant Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantCreatedEvent",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "rm-restaurant-by-id",
+              "type": "OUTBOUND",
+              "title": "Restaurant By ID",
+              "elementType": "READMODEL"
+            }
+          ]
+        }
+      ],
+      "readmodels": [
+        {
+          "id": "rm-restaurant-by-id",
+          "title": "Restaurant By ID",
+          "type": "READMODEL",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Queries\\GetById\\GetRestaurantByIdQuery - Returns RestaurantDto",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "optional": false
+            },
+            {
+              "name": "appRestaurantId",
+              "type": "Custom",
+              "example": {
+                "app": "cover-manager",
+                "id": "rest-12345"
+              },
+              "optional": false,
+              "subfields": [
+                {
+                  "name": "app",
+                  "type": "String",
+                  "example": "cover-manager"
+                },
+                {
+                  "name": "id",
+                  "type": "String",
+                  "example": "rest-12345"
+                }
+              ]
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "example": "La Bella Italia Restaurant",
+              "optional": false
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "example": "active",
+              "optional": false
+            }
+          ],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-created",
+              "type": "INBOUND",
+              "title": "Restaurant Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "id": "spec-get-restaurant-found",
+          "title": "Retrieve existing restaurant by ID",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-get-1",
+              "title": "Restaurant Created",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "evt-restaurant-created",
+              "fields": [
+                {
+                  "name": "relatedId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000"
+                }
+              ],
+              "examples": [
+                {
+                  "relatedId": "550e8400-e29b-41d4-a716-446655440000",
+                  "name": "La Bella Italia",
+                  "status": "active"
+                }
+              ]
+            }
+          ],
+          "when": [],
+          "then": [
+            {
+              "id": "spec-then-get-1",
+              "title": "Restaurant By ID",
+              "type": "SPEC_READMODEL",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "rm-restaurant-by-id",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000"
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia"
+                },
+                {
+                  "name": "status",
+                  "type": "String",
+                  "example": "active"
+                }
+              ],
+              "examples": [
+                {
+                  "id": "550e8400-e29b-41d4-a716-446655440000",
+                  "appRestaurantId": {
+                    "app": "cover-manager",
+                    "id": "rest-12345"
+                  },
+                  "name": "La Bella Italia",
+                  "status": "active"
+                }
+              ]
+            }
+          ],
+          "comments": [],
+          "linkedId": "slice-2-view-restaurant-by-id"
+        }
+      ],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    },
+    {
+      "id": "slice-3-view-restaurant-by-app-id",
+      "status": "Created",
+      "index": 3,
+      "title": "Find Restaurant By App ID",
+      "context": "Find and retrieve restaurant using external application identifier (app + appRestaurantId). Returns null if not found instead of throwing exception.",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [
+        {
+          "id": "evt-restaurant-created",
+          "title": "Restaurant Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantCreatedEvent",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "rm-restaurant-by-app-id",
+              "type": "OUTBOUND",
+              "title": "Restaurant By App ID",
+              "elementType": "READMODEL"
+            }
+          ]
+        }
+      ],
+      "readmodels": [
+        {
+          "id": "rm-restaurant-by-app-id",
+          "title": "Restaurant By App ID",
+          "type": "READMODEL",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Queries\\FindByAppId\\FindRestaurantByAppIdQuery - Returns RestaurantDto or null",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "optional": false
+            },
+            {
+              "name": "appRestaurantId",
+              "type": "Custom",
+              "example": {
+                "app": "cover-manager",
+                "id": "rest-12345"
+              },
+              "optional": false,
+              "subfields": [
+                {
+                  "name": "app",
+                  "type": "String",
+                  "example": "cover-manager"
+                },
+                {
+                  "name": "id",
+                  "type": "String",
+                  "example": "rest-12345"
+                }
+              ]
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "example": "La Bella Italia Restaurant",
+              "optional": false
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "example": "active",
+              "optional": false
+            }
+          ],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-created",
+              "type": "INBOUND",
+              "title": "Restaurant Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "id": "spec-find-restaurant-by-app-id",
+          "title": "Find restaurant using external app identifier",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-find-1",
+              "title": "Restaurant exists with app identifier",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "evt-restaurant-created",
+              "fields": [],
+              "examples": [
+                {
+                  "appRestaurantId": {
+                    "app": "cover-manager",
+                    "id": "rest-12345"
+                  },
+                  "name": "La Bella Italia"
+                }
+              ]
+            }
+          ],
+          "when": [],
+          "then": [
+            {
+              "id": "spec-then-find-1",
+              "title": "Restaurant found",
+              "type": "SPEC_READMODEL",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "rm-restaurant-by-app-id",
+              "fields": [],
+              "examples": [
+                {
+                  "appRestaurantId": {
+                    "app": "cover-manager",
+                    "id": "rest-12345"
+                  },
+                  "name": "La Bella Italia"
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: FindByAppId returns null when restaurant not found, while GetById throws exception. This allows graceful handling of missing records in integration scenarios."
+            }
+          ],
+          "linkedId": "slice-3-view-restaurant-by-app-id"
+        }
+      ],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    },
+    {
+      "id": "slice-4-update-restaurant",
+      "status": "Created",
+      "index": 4,
+      "title": "Update Restaurant",
+      "context": "External system updates restaurant name. Optionally can update status. Restaurant must exist or exception is thrown.",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-update-restaurant",
+          "title": "Update Restaurant",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Commands\\Update\\UpdateRestaurantCommand - Handler: UpdateRestaurantHandler",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "optional": false
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "example": "La Bella Italia Ristorante",
+              "optional": false
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "example": "active",
+              "optional": true
+            }
+          ],
+          "aggregate": "Restaurant",
+          "apiEndpoint": "PUT /api/restaurant/{id} (not yet implemented)",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-updated",
+              "type": "OUTBOUND",
+              "title": "Restaurant Updated",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-updated",
+          "title": "Restaurant Updated",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantUpdatedEvent - Triggered when restaurant data is modified",
+          "fields": [
+            {
+              "name": "relatedId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "optional": false
+            },
+            {
+              "name": "occurredOn",
+              "type": "Int",
+              "example": 1700000100,
+              "optional": false,
+              "technicalAttribute": true
+            },
+            {
+              "name": "userId",
+              "type": "Int",
+              "example": null,
+              "optional": true,
+              "technicalAttribute": true
+            },
+            {
+              "name": "initiator",
+              "type": "String",
+              "example": null,
+              "optional": true,
+              "technicalAttribute": true
+            }
+          ],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "cmd-update-restaurant",
+              "type": "INBOUND",
+              "title": "Update Restaurant",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "id": "spec-update-restaurant-name",
+          "title": "Update restaurant name with automatic trimming",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-update-1",
+              "title": "Restaurant exists",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "evt-restaurant-created",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "550e8400-e29b-41d4-a716-446655440000",
+                  "name": "La Bella Italia",
+                  "status": "inactive"
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "id": "spec-when-update-1",
+              "title": "Update Restaurant",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "cmd-update-restaurant",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "550e8400-e29b-41d4-a716-446655440000",
+                  "name": "  La Bella Italia Ristorante  "
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-update-1",
+              "title": "Restaurant Updated",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 3,
+              "linkedId": "evt-restaurant-updated",
+              "fields": [],
+              "examples": [
+                {
+                  "relatedId": "550e8400-e29b-41d4-a716-446655440000",
+                  "name": "La Bella Italia Ristorante"
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Restaurant names are automatically trimmed during updates to maintain data consistency."
+            }
+          ],
+          "linkedId": "slice-4-update-restaurant"
+        }
+      ],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    },
+    {
+      "id": "slice-5-activate-restaurant",
+      "status": "Created",
+      "index": 5,
+      "title": "Activate Restaurant",
+      "context": "Change restaurant status to ACTIVE to enable operations. This is a specific business operation separate from generic update.",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-activate-restaurant",
+          "title": "Activate Restaurant",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Commands\\Activate\\ActivateRestaurantCommand - Handler: ActivateRestaurantHandler",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "optional": false
+            }
+          ],
+          "aggregate": "Restaurant",
+          "apiEndpoint": "POST /api/restaurant/{id}/activate (not yet implemented)",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-activated",
+              "type": "OUTBOUND",
+              "title": "Restaurant Activated",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-activated",
+          "title": "Restaurant Activated",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantUpdatedEvent - Status changed to ACTIVE",
+          "fields": [
+            {
+              "name": "relatedId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "optional": false
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "example": "active",
+              "optional": false
+            },
+            {
+              "name": "occurredOn",
+              "type": "Int",
+              "example": 1700000200,
+              "optional": false,
+              "technicalAttribute": true
+            }
+          ],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "cmd-activate-restaurant",
+              "type": "INBOUND",
+              "title": "Activate Restaurant",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "id": "spec-activate-inactive-restaurant",
+          "title": "Activate an inactive restaurant",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-activate-1",
+              "title": "Restaurant is inactive",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "evt-restaurant-created",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "550e8400-e29b-41d4-a716-446655440000",
+                  "status": "inactive"
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "id": "spec-when-activate-1",
+              "title": "Activate Restaurant",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "cmd-activate-restaurant",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "550e8400-e29b-41d4-a716-446655440000"
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-activate-1",
+              "title": "Restaurant status is active",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 3,
+              "linkedId": "evt-restaurant-activated",
+              "fields": [],
+              "examples": [
+                {
+                  "relatedId": "550e8400-e29b-41d4-a716-446655440000",
+                  "status": "active"
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Activation is a distinct business operation that explicitly transitions restaurant to operational state. It's separate from generic update to enforce business intent."
+            }
+          ],
+          "linkedId": "slice-5-activate-restaurant"
+        }
+      ],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    },
+    {
+      "id": "slice-6-deactivate-restaurant",
+      "status": "Created",
+      "index": 6,
+      "title": "Deactivate Restaurant",
+      "context": "Change restaurant status to INACTIVE to temporarily disable operations while preserving data. This is a reversible action.",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-deactivate-restaurant",
+          "title": "Deactivate Restaurant",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Commands\\Deactivate\\DeactivateRestaurantCommand - Handler: DeactivateRestaurantHandler",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "optional": false
+            }
+          ],
+          "aggregate": "Restaurant",
+          "apiEndpoint": "POST /api/restaurant/{id}/deactivate (not yet implemented)",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-deactivated",
+              "type": "OUTBOUND",
+              "title": "Restaurant Deactivated",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-deactivated",
+          "title": "Restaurant Deactivated",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantUpdatedEvent - Status changed to INACTIVE",
+          "fields": [
+            {
+              "name": "relatedId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "optional": false
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "example": "inactive",
+              "optional": false
+            },
+            {
+              "name": "occurredOn",
+              "type": "Int",
+              "example": 1700000300,
+              "optional": false,
+              "technicalAttribute": true
+            }
+          ],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "cmd-deactivate-restaurant",
+              "type": "INBOUND",
+              "title": "Deactivate Restaurant",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "id": "spec-deactivate-active-restaurant",
+          "title": "Deactivate an active restaurant temporarily",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-deactivate-1",
+              "title": "Restaurant is active",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "evt-restaurant-activated",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "550e8400-e29b-41d4-a716-446655440000",
+                  "status": "active"
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "id": "spec-when-deactivate-1",
+              "title": "Deactivate Restaurant",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "cmd-deactivate-restaurant",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "550e8400-e29b-41d4-a716-446655440000"
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-deactivate-1",
+              "title": "Restaurant status is inactive",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 3,
+              "linkedId": "evt-restaurant-deactivated",
+              "fields": [],
+              "examples": [
+                {
+                  "relatedId": "550e8400-e29b-41d4-a716-446655440000",
+                  "status": "inactive"
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Deactivation temporarily disables restaurant operations. It can be reversed by activating again. Data is preserved."
+            }
+          ],
+          "linkedId": "slice-6-deactivate-restaurant"
+        }
+      ],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    },
+    {
+      "id": "slice-7-delete-restaurant",
+      "status": "Created",
+      "index": 7,
+      "title": "Delete Restaurant",
+      "context": "Soft delete restaurant by changing status to DELETED. This is a permanent business operation that marks restaurant as removed but preserves data for audit purposes.",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-delete-restaurant",
+          "title": "Delete Restaurant",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Commands\\Delete\\DeleteRestaurantCommand - Handler: DeleteRestaurantHandler",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "optional": false
+            }
+          ],
+          "aggregate": "Restaurant",
+          "apiEndpoint": "DELETE /api/restaurant/{id} (not yet implemented)",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-deleted",
+              "type": "OUTBOUND",
+              "title": "Restaurant Deleted",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-deleted",
+          "title": "Restaurant Deleted",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantUpdatedEvent - Status changed to DELETED (soft delete)",
+          "fields": [
+            {
+              "name": "relatedId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "optional": false
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "example": "deleted",
+              "optional": false
+            },
+            {
+              "name": "occurredOn",
+              "type": "Int",
+              "example": 1700000400,
+              "optional": false,
+              "technicalAttribute": true
+            }
+          ],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "cmd-delete-restaurant",
+              "type": "INBOUND",
+              "title": "Delete Restaurant",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "id": "spec-delete-restaurant-soft",
+          "title": "Soft delete preserves restaurant data with deleted status",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-delete-1",
+              "title": "Restaurant exists",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "evt-restaurant-created",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "550e8400-e29b-41d4-a716-446655440000",
+                  "name": "La Bella Italia",
+                  "status": "active"
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "id": "spec-when-delete-1",
+              "title": "Delete Restaurant",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "cmd-delete-restaurant",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "550e8400-e29b-41d4-a716-446655440000"
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-delete-1",
+              "title": "Restaurant marked as deleted",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 3,
+              "linkedId": "evt-restaurant-deleted",
+              "fields": [],
+              "examples": [
+                {
+                  "relatedId": "550e8400-e29b-41d4-a716-446655440000",
+                  "status": "deleted"
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Restaurant deletion is soft delete - record remains in database with DELETED status for audit trail. This allows tracking historical data while marking restaurant as removed from operations."
+            }
+          ],
+          "linkedId": "slice-7-delete-restaurant"
+        }
+      ],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    }
+  ]
+}
+

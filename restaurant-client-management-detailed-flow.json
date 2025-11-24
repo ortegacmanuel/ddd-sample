@@ -1,0 +1,1444 @@
+{
+  "slices": [
+    {
+      "id": "slice-1-create-restaurant-client",
+      "status": "Created",
+      "index": 1,
+      "title": "Create Restaurant Client",
+      "context": "External system creates a new client for a restaurant with comprehensive profile including identification, preferences, marketing subscription, statistics, address, integrations, and custom properties. Client is created with ACTIVE status by default.",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-create-restaurant-client",
+          "title": "Create Restaurant Client",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\RestaurantClient\\Application\\Commands\\Create\\CreateRestaurantClientCommand - Handler: CreateRestaurantClientHandler",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "660e8400-e29b-41d4-a716-446655440001",
+              "idAttribute": true,
+              "optional": false
+            },
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "optional": false
+            },
+            {
+              "name": "clientId",
+              "type": "Custom",
+              "example": {
+                "app": "cover-manager",
+                "id": "client-98765"
+              },
+              "optional": false,
+              "subfields": [
+                {
+                  "name": "app",
+                  "type": "String",
+                  "example": "cover-manager"
+                },
+                {
+                  "name": "id",
+                  "type": "String",
+                  "example": "client-98765"
+                }
+              ]
+            },
+            {
+              "name": "identification",
+              "type": "Custom",
+              "example": {
+                "firstName": "John",
+                "lastName": "Doe",
+                "email": "john.doe@example.com",
+                "phone": "123456789",
+                "phoneCountryCode": "34"
+              },
+              "optional": false,
+              "subfields": [
+                {
+                  "name": "firstName",
+                  "type": "String",
+                  "example": "John"
+                },
+                {
+                  "name": "lastName",
+                  "type": "String",
+                  "example": "Doe",
+                  "optional": true
+                },
+                {
+                  "name": "email",
+                  "type": "String",
+                  "example": "john.doe@example.com",
+                  "optional": true
+                },
+                {
+                  "name": "phone",
+                  "type": "String",
+                  "example": "123456789",
+                  "optional": true
+                },
+                {
+                  "name": "phoneCountryCode",
+                  "type": "String",
+                  "example": "34",
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "name": "marketingSubscription",
+              "type": "Custom",
+              "example": {
+                "optInAt": 1700000000,
+                "optOutAt": null
+              },
+              "optional": false,
+              "subfields": [
+                {
+                  "name": "optInAt",
+                  "type": "Int",
+                  "example": 1700000000,
+                  "optional": true
+                },
+                {
+                  "name": "optOutAt",
+                  "type": "Int",
+                  "example": null,
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "name": "preferences",
+              "type": "Custom",
+              "example": {
+                "foodPreferences": "Vegetarian",
+                "foodRestrictions": "Gluten-free",
+                "sittingPreferences": "Window seat",
+                "waiterPreferences": "Prefers minimal interaction",
+                "notes": "Regular customer",
+                "accessibility": "Wheelchair access needed"
+              },
+              "optional": true,
+              "subfields": [
+                {
+                  "name": "foodPreferences",
+                  "type": "String",
+                  "example": "Vegetarian",
+                  "optional": true
+                },
+                {
+                  "name": "foodRestrictions",
+                  "type": "String",
+                  "example": "Gluten-free",
+                  "optional": true
+                },
+                {
+                  "name": "sittingPreferences",
+                  "type": "String",
+                  "example": "Window seat",
+                  "optional": true
+                },
+                {
+                  "name": "waiterPreferences",
+                  "type": "String",
+                  "example": "Prefers minimal interaction",
+                  "optional": true
+                },
+                {
+                  "name": "notes",
+                  "type": "String",
+                  "example": "Regular customer",
+                  "optional": true
+                },
+                {
+                  "name": "accessibility",
+                  "type": "String",
+                  "example": "Wheelchair access needed",
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "name": "stats",
+              "type": "Custom",
+              "example": {
+                "bookings": 25,
+                "bookingsCancellations": 2,
+                "bookingsNoShows": 1,
+                "bookingTotalSpending": 125000,
+                "bookingAverageSpending": 5000,
+                "OnTheGoes": 5,
+                "totalEcommerce": 15000,
+                "eCommerces": 3,
+                "firstBookingNoShowDate": 1698000000,
+                "firstBookingCancellationDate": 1697000000,
+                "firstBookingReservationDate": 1695000000,
+                "averageRating": 85
+              },
+              "optional": true,
+              "subfields": [
+                {
+                  "name": "bookings",
+                  "type": "Int",
+                  "example": 25,
+                  "optional": true
+                },
+                {
+                  "name": "bookingsCancellations",
+                  "type": "Int",
+                  "example": 2,
+                  "optional": true
+                },
+                {
+                  "name": "bookingsNoShows",
+                  "type": "Int",
+                  "example": 1,
+                  "optional": true
+                },
+                {
+                  "name": "bookingTotalSpending",
+                  "type": "Int",
+                  "example": 125000,
+                  "optional": true
+                },
+                {
+                  "name": "bookingAverageSpending",
+                  "type": "Int",
+                  "example": 5000,
+                  "optional": true
+                },
+                {
+                  "name": "OnTheGoes",
+                  "type": "Int",
+                  "example": 5,
+                  "optional": true
+                },
+                {
+                  "name": "totalEcommerce",
+                  "type": "Int",
+                  "example": 15000,
+                  "optional": true
+                },
+                {
+                  "name": "eCommerces",
+                  "type": "Int",
+                  "example": 3,
+                  "optional": true
+                },
+                {
+                  "name": "firstBookingNoShowDate",
+                  "type": "Int",
+                  "example": 1698000000,
+                  "optional": true
+                },
+                {
+                  "name": "firstBookingCancellationDate",
+                  "type": "Int",
+                  "example": 1697000000,
+                  "optional": true
+                },
+                {
+                  "name": "firstBookingReservationDate",
+                  "type": "Int",
+                  "example": 1695000000,
+                  "optional": true
+                },
+                {
+                  "name": "averageRating",
+                  "type": "Int",
+                  "example": 85,
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "name": "last3MonthsStats",
+              "type": "Custom",
+              "example": {
+                "bookings": 8,
+                "bookingTotalSpending": 42000,
+                "bookingAverageSpending": 5250
+              },
+              "optional": true
+            },
+            {
+              "name": "statsUpdatedAt",
+              "type": "Int",
+              "example": 1700000000,
+              "optional": true
+            },
+            {
+              "name": "language",
+              "type": "String",
+              "example": "en",
+              "optional": true
+            },
+            {
+              "name": "companyName",
+              "type": "String",
+              "example": "Acme Corporation",
+              "optional": true
+            },
+            {
+              "name": "address",
+              "type": "Custom",
+              "example": {
+                "city": "Barcelona",
+                "address": "Carrer de la Marina 123",
+                "postalCode": "08018",
+                "countryCode": "ES",
+                "additionalPhone": "987654321",
+                "additionalPhoneCountryCode": "34"
+              },
+              "optional": true,
+              "subfields": [
+                {
+                  "name": "city",
+                  "type": "String",
+                  "example": "Barcelona",
+                  "optional": true
+                },
+                {
+                  "name": "address",
+                  "type": "String",
+                  "example": "Carrer de la Marina 123",
+                  "optional": true
+                },
+                {
+                  "name": "postalCode",
+                  "type": "String",
+                  "example": "08018",
+                  "optional": true
+                },
+                {
+                  "name": "countryCode",
+                  "type": "String",
+                  "example": "ES",
+                  "optional": true
+                },
+                {
+                  "name": "additionalPhone",
+                  "type": "String",
+                  "example": "987654321",
+                  "optional": true
+                },
+                {
+                  "name": "additionalPhoneCountryCode",
+                  "type": "String",
+                  "example": "34",
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "name": "integrations",
+              "type": "Custom",
+              "example": [
+                {
+                  "integration": "THE_FORK",
+                  "id": "tf-123456"
+                }
+              ],
+              "optional": true,
+              "cardinality": "List"
+            },
+            {
+              "name": "dob",
+              "type": "String",
+              "example": "1985-05-15",
+              "optional": true
+            },
+            {
+              "name": "customProperties",
+              "type": "Custom",
+              "example": {
+                "vipTier": "gold",
+                "preferredPayment": "card",
+                "notes": "Allergic to nuts"
+              },
+              "optional": true
+            },
+            {
+              "name": "addedAt",
+              "type": "Int",
+              "example": 1700000000,
+              "optional": true
+            }
+          ],
+          "aggregate": "RestaurantClient",
+          "createsAggregate": true,
+          "apiEndpoint": "POST /api/restaurant-client/create",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-client-created",
+              "type": "OUTBOUND",
+              "title": "Restaurant Client Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-client-created",
+          "title": "Restaurant Client Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\RestaurantClient\\Domain\\Events\\RestaurantClientCreatedEvent - Triggered when a new client is successfully created",
+          "fields": [
+            {
+              "name": "relatedId",
+              "type": "UUID",
+              "example": "660e8400-e29b-41d4-a716-446655440001",
+              "idAttribute": true,
+              "optional": false
+            },
+            {
+              "name": "appRestaurantClientId",
+              "type": "Custom",
+              "example": {
+                "app": "cover-manager",
+                "id": "client-98765"
+              },
+              "optional": false
+            },
+            {
+              "name": "occurredOn",
+              "type": "Int",
+              "example": 1700000000,
+              "optional": false,
+              "technicalAttribute": true
+            },
+            {
+              "name": "userId",
+              "type": "Int",
+              "example": null,
+              "optional": true,
+              "technicalAttribute": true
+            },
+            {
+              "name": "initiator",
+              "type": "String",
+              "example": null,
+              "optional": true,
+              "technicalAttribute": true
+            }
+          ],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "cmd-create-restaurant-client",
+              "type": "INBOUND",
+              "title": "Create Restaurant Client",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [
+        {
+          "id": "tbl-restaurant-clients",
+          "title": "crm_restaurant_clients",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "660e8400-e29b-41d4-a716-446655440001",
+              "idAttribute": true
+            },
+            {
+              "name": "app",
+              "type": "String",
+              "example": "cover-manager"
+            },
+            {
+              "name": "app_client_id",
+              "type": "String",
+              "example": "client-98765"
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "example": "active"
+            },
+            {
+              "name": "restaurant_id",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000"
+            },
+            {
+              "name": "first_name",
+              "type": "String",
+              "example": "John"
+            },
+            {
+              "name": "last_name",
+              "type": "String",
+              "example": "Doe"
+            },
+            {
+              "name": "email",
+              "type": "String",
+              "example": "john.doe@example.com"
+            },
+            {
+              "name": "phone",
+              "type": "String",
+              "example": "123456789"
+            },
+            {
+              "name": "phone_country_code",
+              "type": "String",
+              "example": "34"
+            },
+            {
+              "name": "preferences",
+              "type": "String",
+              "example": "{\"foodPreferences\":\"Vegetarian\"}"
+            },
+            {
+              "name": "stats",
+              "type": "String",
+              "example": "{\"bookings\":25,\"bookingTotalSpending\":125000}"
+            },
+            {
+              "name": "last_3_months_stats",
+              "type": "String",
+              "example": "{\"bookings\":8}"
+            },
+            {
+              "name": "stats_updated_at",
+              "type": "Int",
+              "example": 1700000000
+            },
+            {
+              "name": "language",
+              "type": "String",
+              "example": "en"
+            },
+            {
+              "name": "company_name",
+              "type": "String",
+              "example": "Acme Corporation"
+            },
+            {
+              "name": "address",
+              "type": "String",
+              "example": "{\"city\":\"Barcelona\"}"
+            },
+            {
+              "name": "marketing_subscription",
+              "type": "String",
+              "example": "{\"optInAt\":1700000000}"
+            },
+            {
+              "name": "integrations",
+              "type": "String",
+              "example": "[{\"integration\":\"THE_FORK\",\"id\":\"tf-123456\"}]"
+            },
+            {
+              "name": "dob",
+              "type": "String",
+              "example": "1985-05-15"
+            },
+            {
+              "name": "custom_properties",
+              "type": "String",
+              "example": "{\"vipTier\":\"gold\"}"
+            },
+            {
+              "name": "added_at",
+              "type": "Int",
+              "example": 1700000000
+            },
+            {
+              "name": "created_at",
+              "type": "DateTime",
+              "example": "2024-01-15 10:30:00"
+            },
+            {
+              "name": "updated_at",
+              "type": "DateTime",
+              "example": "2024-01-15 10:30:00"
+            }
+          ]
+        }
+      ],
+      "specifications": [
+        {
+          "id": "spec-create-client-name-sanitization",
+          "title": "Client identification automatically sanitizes names and contact info",
+          "vertical": false,
+          "given": [],
+          "when": [
+            {
+              "id": "spec-when-1",
+              "title": "Create Restaurant Client with messy data",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "cmd-create-restaurant-client",
+              "fields": [],
+              "examples": [
+                {
+                  "identification": {
+                    "firstName": "  John  ",
+                    "lastName": ".",
+                    "email": " john.doe@example.com ",
+                    "phone": "+34123456789",
+                    "phoneCountryCode": "+34"
+                  }
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-1",
+              "title": "Client created with sanitized data",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "evt-restaurant-client-created",
+              "fields": [],
+              "examples": [
+                {
+                  "firstName": "John",
+                  "lastName": null,
+                  "email": "john.doe@example.com",
+                  "phone": "123456789",
+                  "phoneCountryCode": "34"
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: ClientIdentification value object automatically sanitizes input - trims whitespace, removes '+' from country codes, removes country code prefix from phone, converts '.' to null, and splits combined names if needed."
+            }
+          ],
+          "linkedId": "slice-1-create-restaurant-client"
+        },
+        {
+          "id": "spec-create-client-default-status",
+          "title": "Client is created with ACTIVE status by default",
+          "vertical": false,
+          "given": [],
+          "when": [
+            {
+              "id": "spec-when-2",
+              "title": "Create Restaurant Client",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "cmd-create-restaurant-client",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "660e8400-e29b-41d4-a716-446655440001",
+                  "identification": {
+                    "firstName": "John"
+                  }
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-2",
+              "title": "Client created with ACTIVE status",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "evt-restaurant-client-created",
+              "fields": [],
+              "examples": [
+                {
+                  "status": "active"
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: New clients are created with ACTIVE status by default, ready for operations."
+            }
+          ],
+          "linkedId": "slice-1-create-restaurant-client"
+        },
+        {
+          "id": "spec-marketing-opt-in-logic",
+          "title": "Marketing subscription determines opt-in status",
+          "vertical": false,
+          "given": [],
+          "when": [],
+          "then": [],
+          "comments": [
+            {
+              "description": "Business Rule: Client is opted in to marketing if optInAt is set AND (optOutAt is null OR optInAt > optOutAt). This allows tracking opt-in/opt-out history."
+            }
+          ],
+          "linkedId": "slice-1-create-restaurant-client"
+        }
+      ],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["RestaurantClient"]
+    },
+    {
+      "id": "slice-2-bulk-create-restaurant-clients",
+      "status": "Created",
+      "index": 2,
+      "title": "Bulk Create Restaurant Clients",
+      "context": "External system creates multiple restaurant clients in a single batch operation for efficiency. Uses Process Manager pattern to handle bulk operations with optional event triggering.",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-bulk-insert-clients",
+          "title": "Bulk Insert Restaurant Clients",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\RestaurantClient\\Application\\ProcessManagers\\BulkInsert\\BulkInsertRestaurantClientProcess - Handler: BulkInsertRestaurantClientProcessHandler",
+          "fields": [
+            {
+              "name": "createRestaurantClientCommands",
+              "type": "Custom",
+              "example": "[CreateRestaurantClientCommand array]",
+              "cardinality": "List",
+              "optional": false
+            },
+            {
+              "name": "triggerEvents",
+              "type": "Boolean",
+              "example": true,
+              "optional": false
+            }
+          ],
+          "aggregate": "RestaurantClient",
+          "apiEndpoint": "POST /api/restaurant-client/insertBulk",
+          "dependencies": [
+            {
+              "id": "evt-multiple-clients-created",
+              "type": "OUTBOUND",
+              "title": "Multiple Clients Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-multiple-clients-created",
+          "title": "Multiple Clients Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\RestaurantClient\\Domain\\Events\\RestaurantClientCreatedEvent (multiple instances) - Triggered for each client if triggerEvents is true",
+          "fields": [
+            {
+              "name": "relatedId",
+              "type": "UUID",
+              "example": "660e8400-e29b-41d4-a716-446655440001",
+              "cardinality": "List"
+            }
+          ],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "cmd-bulk-insert-clients",
+              "type": "INBOUND",
+              "title": "Bulk Insert Restaurant Clients",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "id": "spec-bulk-insert-efficiency",
+          "title": "Bulk insert processes multiple clients efficiently",
+          "vertical": false,
+          "given": [],
+          "when": [
+            {
+              "id": "spec-when-bulk-1",
+              "title": "Bulk Insert 1000 clients",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "cmd-bulk-insert-clients",
+              "fields": [],
+              "examples": [
+                {
+                  "createRestaurantClientCommands": "[1000 commands]",
+                  "triggerEvents": false
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-bulk-1",
+              "title": "All 1000 clients created efficiently",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 2,
+              "fields": [],
+              "examples": []
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Bulk insert uses chunking (1000 records per chunk) for database efficiency. Repository handles upsert operations to prevent duplicates. Events can be disabled for performance in large imports."
+            }
+          ],
+          "linkedId": "slice-2-bulk-create-restaurant-clients"
+        }
+      ],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["RestaurantClient"]
+    },
+    {
+      "id": "slice-3-view-restaurant-clients",
+      "status": "Created",
+      "index": 3,
+      "title": "View Restaurant Clients",
+      "context": "Retrieve list of clients for a specific restaurant with pagination support. Returns complete client profiles including all value objects.",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [
+        {
+          "id": "evt-restaurant-client-created",
+          "title": "Restaurant Client Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\RestaurantClient\\Domain\\Events\\RestaurantClientCreatedEvent",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "rm-restaurant-clients-list",
+              "type": "OUTBOUND",
+              "title": "Restaurant Clients List",
+              "elementType": "READMODEL"
+            }
+          ]
+        }
+      ],
+      "readmodels": [
+        {
+          "id": "rm-restaurant-clients-list",
+          "title": "Restaurant Clients List",
+          "type": "READMODEL",
+          "description": "CoverManager\\Core\\RestaurantClient\\Application\\Queries\\FindRestaurantClients\\FindRestaurantClientsQuery - Returns array of RestaurantClientDto",
+          "fields": [
+            {
+              "name": "clients",
+              "type": "Custom",
+              "cardinality": "List",
+              "example": "[RestaurantClientDto array]"
+            },
+            {
+              "name": "limit",
+              "type": "Int",
+              "example": 50,
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "type": "Int",
+              "example": 0,
+              "optional": true
+            }
+          ],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-client-created",
+              "type": "INBOUND",
+              "title": "Restaurant Client Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "id": "spec-find-clients-pagination",
+          "title": "Find clients with pagination for large datasets",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-find-1",
+              "title": "Restaurant has 100 clients",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "fields": [],
+              "examples": [
+                {
+                  "restaurantId": "550e8400-e29b-41d4-a716-446655440000",
+                  "totalClients": 100
+                }
+              ]
+            }
+          ],
+          "when": [],
+          "then": [
+            {
+              "id": "spec-then-find-1",
+              "title": "Returns paginated results",
+              "type": "SPEC_READMODEL",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "rm-restaurant-clients-list",
+              "fields": [],
+              "examples": [
+                {
+                  "limit": 50,
+                  "offset": 0,
+                  "returnedClients": 50
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Pagination is supported for efficient data retrieval in large client lists. Repository orders by ID for consistent pagination."
+            }
+          ],
+          "linkedId": "slice-3-view-restaurant-clients"
+        }
+      ],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["RestaurantClient"]
+    },
+    {
+      "id": "slice-4-find-client-by-app-id",
+      "status": "Created",
+      "index": 4,
+      "title": "Find Client By App ID",
+      "context": "Find and retrieve a specific restaurant client using the external application's client identifier. Returns null if not found for graceful integration handling.",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [
+        {
+          "id": "evt-restaurant-client-created",
+          "title": "Restaurant Client Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\RestaurantClient\\Domain\\Events\\RestaurantClientCreatedEvent",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "rm-client-by-app-id",
+              "type": "OUTBOUND",
+              "title": "Client By App ID",
+              "elementType": "READMODEL"
+            }
+          ]
+        }
+      ],
+      "readmodels": [
+        {
+          "id": "rm-client-by-app-id",
+          "title": "Client By App ID",
+          "type": "READMODEL",
+          "description": "CoverManager\\Core\\RestaurantClient\\Application\\Queries\\FindRestaurantClient\\FindRestaurantClientByAppQuery - Returns RestaurantClientDto or null",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "660e8400-e29b-41d4-a716-446655440001"
+            },
+            {
+              "name": "appRestaurantClientId",
+              "type": "Custom",
+              "example": {
+                "app": "cover-manager",
+                "id": "client-98765"
+              }
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "example": "active"
+            }
+          ],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-client-created",
+              "type": "INBOUND",
+              "title": "Restaurant Client Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["RestaurantClient"]
+    },
+    {
+      "id": "slice-5-update-restaurant-client",
+      "status": "Created",
+      "index": 5,
+      "title": "Update Restaurant Client",
+      "context": "External system updates client information. Uses updateUnique method which validates data has changed before updating to prevent unnecessary events. If data is identical, throws SameClientException and no update occurs.",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-update-restaurant-client",
+          "title": "Update Restaurant Client",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\RestaurantClient\\Application\\Commands\\Update\\UpdateRestaurantClientCommand - Handler: UpdateRestaurantClientHandler",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "660e8400-e29b-41d4-a716-446655440001",
+              "idAttribute": true,
+              "optional": false
+            },
+            {
+              "name": "marketingSubscription",
+              "type": "Custom",
+              "example": {
+                "optInAt": 1700000000,
+                "optOutAt": null
+              },
+              "optional": false
+            },
+            {
+              "name": "identification",
+              "type": "Custom",
+              "example": {
+                "firstName": "John",
+                "lastName": "Smith",
+                "email": "john.smith@example.com"
+              },
+              "optional": true
+            },
+            {
+              "name": "preferences",
+              "type": "Custom",
+              "optional": true
+            },
+            {
+              "name": "stats",
+              "type": "Custom",
+              "optional": true
+            },
+            {
+              "name": "last3MonthsStats",
+              "type": "Custom",
+              "optional": true
+            },
+            {
+              "name": "statsUpdatedAt",
+              "type": "Int",
+              "optional": true
+            },
+            {
+              "name": "language",
+              "type": "String",
+              "optional": true
+            },
+            {
+              "name": "companyName",
+              "type": "String",
+              "optional": true
+            },
+            {
+              "name": "address",
+              "type": "Custom",
+              "optional": true
+            },
+            {
+              "name": "integrations",
+              "type": "Custom",
+              "cardinality": "List",
+              "optional": true
+            },
+            {
+              "name": "dob",
+              "type": "String",
+              "optional": true
+            },
+            {
+              "name": "customProperties",
+              "type": "Custom",
+              "optional": true
+            }
+          ],
+          "aggregate": "RestaurantClient",
+          "apiEndpoint": "PUT /api/restaurant-client/{id} (not yet implemented)",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-client-updated",
+              "type": "OUTBOUND",
+              "title": "Restaurant Client Updated",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-client-updated",
+          "title": "Restaurant Client Updated",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\RestaurantClient\\Domain\\Events\\RestaurantClientUpdatedEvent - Triggered when client data is modified (only if data actually changed)",
+          "fields": [
+            {
+              "name": "relatedId",
+              "type": "UUID",
+              "example": "660e8400-e29b-41d4-a716-446655440001",
+              "idAttribute": true
+            },
+            {
+              "name": "occurredOn",
+              "type": "Int",
+              "example": 1700000100,
+              "technicalAttribute": true
+            }
+          ],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "cmd-update-restaurant-client",
+              "type": "INBOUND",
+              "title": "Update Restaurant Client",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "id": "spec-update-same-data-rejected",
+          "title": "Update with identical data is rejected",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-update-1",
+              "title": "Client exists with data",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "evt-restaurant-client-created",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "660e8400-e29b-41d4-a716-446655440001",
+                  "identification": {
+                    "firstName": "John",
+                    "email": "john@example.com"
+                  }
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "id": "spec-when-update-1",
+              "title": "Update with same data",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "cmd-update-restaurant-client",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "660e8400-e29b-41d4-a716-446655440001",
+                  "identification": {
+                    "firstName": "John",
+                    "email": "john@example.com"
+                  }
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-update-1",
+              "title": "SameClientException thrown, no event",
+              "type": "SPEC_ERROR",
+              "index": 1,
+              "specRow": 3,
+              "fields": [],
+              "examples": [
+                {
+                  "exception": "SameClientException",
+                  "noEventPublished": true
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: updateUnique validates that data has actually changed before updating. If all fields are identical, throws SameClientException and prevents unnecessary database writes and event publishing. This prevents duplicate processing in integration scenarios."
+            }
+          ],
+          "linkedId": "slice-5-update-restaurant-client"
+        },
+        {
+          "id": "spec-update-value-object-cleaning",
+          "title": "Empty value objects are cleaned to null",
+          "vertical": false,
+          "given": [],
+          "when": [
+            {
+              "id": "spec-when-update-2",
+              "title": "Update with empty value objects",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "cmd-update-restaurant-client",
+              "fields": [],
+              "examples": [
+                {
+                  "address": {
+                    "city": "",
+                    "address": "",
+                    "postalCode": ""
+                  },
+                  "preferences": {
+                    "foodPreferences": "",
+                    "notes": ""
+                  }
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-update-2",
+              "title": "Empty objects converted to null",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "evt-restaurant-client-updated",
+              "fields": [],
+              "examples": [
+                {
+                  "address": null,
+                  "preferences": null
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Update logic automatically cleans value objects - if all fields in a value object are null or empty, the entire object is set to null for data consistency."
+            }
+          ],
+          "linkedId": "slice-5-update-restaurant-client"
+        }
+      ],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["RestaurantClient"]
+    },
+    {
+      "id": "slice-6-delete-restaurant-client",
+      "status": "Created",
+      "index": 6,
+      "title": "Delete Restaurant Client",
+      "context": "Soft delete restaurant client by changing status to DELETED. Preserves all client data for audit purposes while marking as removed from operations.",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-delete-restaurant-client",
+          "title": "Delete Restaurant Client",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\RestaurantClient\\Application\\Commands\\Delete\\DeleteRestaurantClientCommand - Handler: DeleteRestaurantClientHandler",
+          "fields": [
+            {
+              "name": "id",
+              "type": "UUID",
+              "example": "660e8400-e29b-41d4-a716-446655440001",
+              "idAttribute": true,
+              "optional": false
+            }
+          ],
+          "aggregate": "RestaurantClient",
+          "apiEndpoint": "DELETE /api/restaurant-client/{id} (not yet implemented)",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-client-deleted",
+              "type": "OUTBOUND",
+              "title": "Restaurant Client Deleted",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-client-deleted",
+          "title": "Restaurant Client Deleted",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\RestaurantClient\\Domain\\Events\\RestaurantClientUpdatedEvent - Status changed to DELETED (soft delete)",
+          "fields": [
+            {
+              "name": "relatedId",
+              "type": "UUID",
+              "example": "660e8400-e29b-41d4-a716-446655440001",
+              "idAttribute": true
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "example": "deleted"
+            },
+            {
+              "name": "occurredOn",
+              "type": "Int",
+              "example": 1700000300,
+              "technicalAttribute": true
+            }
+          ],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "cmd-delete-restaurant-client",
+              "type": "INBOUND",
+              "title": "Delete Restaurant Client",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "id": "spec-delete-client-soft",
+          "title": "Client deletion is soft delete preserving all data",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-delete-1",
+              "title": "Client exists",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "evt-restaurant-client-created",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "660e8400-e29b-41d4-a716-446655440001",
+                  "status": "active",
+                  "identification": {
+                    "firstName": "John",
+                    "email": "john@example.com"
+                  }
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "id": "spec-when-delete-1",
+              "title": "Delete Restaurant Client",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "cmd-delete-restaurant-client",
+              "fields": [],
+              "examples": [
+                {
+                  "id": "660e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-delete-1",
+              "title": "Client marked as deleted, data preserved",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 3,
+              "linkedId": "evt-restaurant-client-deleted",
+              "fields": [],
+              "examples": [
+                {
+                  "relatedId": "660e8400-e29b-41d4-a716-446655440001",
+                  "status": "deleted",
+                  "dataPreserved": true
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Client deletion is soft delete - record remains in database with DELETED status. All client data including stats, preferences, and history is preserved for compliance and audit requirements."
+            }
+          ],
+          "linkedId": "slice-6-delete-restaurant-client"
+        }
+      ],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["RestaurantClient"]
+    }
+  ]
+}
+

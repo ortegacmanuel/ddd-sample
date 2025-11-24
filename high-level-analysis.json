@@ -1,0 +1,722 @@
+{
+  "slices": [
+    {
+      "id": "slice-1-create-restaurant",
+      "status": "Created",
+      "index": 1,
+      "title": "Create Restaurant",
+      "context": "External system creates a new restaurant in the CRM by providing restaurant identification and name",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-create-restaurant",
+          "title": "Create Restaurant",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Commands\\Create\\CreateRestaurantCommand",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-created",
+              "type": "OUTBOUND",
+              "title": "Restaurant Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-created",
+          "title": "Restaurant Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantCreatedEvent",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "cmd-create-restaurant",
+              "type": "INBOUND",
+              "title": "Create Restaurant",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    },
+    {
+      "id": "slice-2-view-restaurant",
+      "status": "Created",
+      "index": 2,
+      "title": "View Restaurant Details",
+      "context": "Retrieve restaurant information by ID or AppRestaurantId for display or further processing",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [
+        {
+          "id": "evt-restaurant-created",
+          "title": "Restaurant Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantCreatedEvent",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "rm-restaurant-details",
+              "type": "OUTBOUND",
+              "title": "Restaurant Details",
+              "elementType": "READMODEL"
+            }
+          ]
+        }
+      ],
+      "readmodels": [
+        {
+          "id": "rm-restaurant-details",
+          "title": "Restaurant Details",
+          "type": "READMODEL",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Queries\\Shared\\RestaurantDto",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-created",
+              "type": "INBOUND",
+              "title": "Restaurant Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    },
+    {
+      "id": "slice-3-update-restaurant",
+      "status": "Created",
+      "index": 3,
+      "title": "Update Restaurant",
+      "context": "External system updates restaurant information such as name or status",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-update-restaurant",
+          "title": "Update Restaurant",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Commands\\Update\\UpdateRestaurantCommand",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-updated",
+              "type": "OUTBOUND",
+              "title": "Restaurant Updated",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-updated",
+          "title": "Restaurant Updated",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantUpdatedEvent",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "cmd-update-restaurant",
+              "type": "INBOUND",
+              "title": "Update Restaurant",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    },
+    {
+      "id": "slice-4-activate-restaurant",
+      "status": "Created",
+      "index": 4,
+      "title": "Activate Restaurant",
+      "context": "Change restaurant status to active to enable operations",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-activate-restaurant",
+          "title": "Activate Restaurant",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Commands\\Activate\\ActivateRestaurantCommand",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-activated",
+              "type": "OUTBOUND",
+              "title": "Restaurant Activated",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-activated",
+          "title": "Restaurant Activated",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantUpdatedEvent",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "cmd-activate-restaurant",
+              "type": "INBOUND",
+              "title": "Activate Restaurant",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    },
+    {
+      "id": "slice-5-deactivate-restaurant",
+      "status": "Created",
+      "index": 5,
+      "title": "Deactivate Restaurant",
+      "context": "Change restaurant status to inactive to temporarily disable operations",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-deactivate-restaurant",
+          "title": "Deactivate Restaurant",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Commands\\Deactivate\\DeactivateRestaurantCommand",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-deactivated",
+              "type": "OUTBOUND",
+              "title": "Restaurant Deactivated",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-deactivated",
+          "title": "Restaurant Deactivated",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantUpdatedEvent",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "cmd-deactivate-restaurant",
+              "type": "INBOUND",
+              "title": "Deactivate Restaurant",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    },
+    {
+      "id": "slice-6-delete-restaurant",
+      "status": "Created",
+      "index": 6,
+      "title": "Delete Restaurant",
+      "context": "Mark restaurant as deleted (soft delete) to remove from active operations",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-delete-restaurant",
+          "title": "Delete Restaurant",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\Restaurant\\Application\\Commands\\Delete\\DeleteRestaurantCommand",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-deleted",
+              "type": "OUTBOUND",
+              "title": "Restaurant Deleted",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-deleted",
+          "title": "Restaurant Deleted",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\Restaurant\\Domain\\Events\\RestaurantUpdatedEvent",
+          "fields": [],
+          "aggregate": "Restaurant",
+          "dependencies": [
+            {
+              "id": "cmd-delete-restaurant",
+              "type": "INBOUND",
+              "title": "Delete Restaurant",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["Restaurant"]
+    },
+    {
+      "id": "slice-7-create-restaurant-client",
+      "status": "Created",
+      "index": 7,
+      "title": "Create Restaurant Client",
+      "context": "External system creates a new client associated with a restaurant, including identification, preferences, marketing subscription, and other client details",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-create-restaurant-client",
+          "title": "Create Restaurant Client",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\RestaurantClient\\Application\\Commands\\Create\\CreateRestaurantClientCommand",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-client-created",
+              "type": "OUTBOUND",
+              "title": "Restaurant Client Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-client-created",
+          "title": "Restaurant Client Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\RestaurantClient\\Domain\\Events\\RestaurantClientCreatedEvent",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "cmd-create-restaurant-client",
+              "type": "INBOUND",
+              "title": "Create Restaurant Client",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["RestaurantClient"]
+    },
+    {
+      "id": "slice-8-bulk-create-restaurant-clients",
+      "status": "Created",
+      "index": 8,
+      "title": "Bulk Create Restaurant Clients",
+      "context": "External system creates multiple restaurant clients in a single batch operation for efficiency, optionally triggering events after bulk insert",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-bulk-insert-clients",
+          "title": "Bulk Insert Restaurant Clients",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\RestaurantClient\\Application\\ProcessManagers\\BulkInsert\\BulkInsertRestaurantClientProcess",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "evt-multiple-clients-created",
+              "type": "OUTBOUND",
+              "title": "Multiple Clients Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-multiple-clients-created",
+          "title": "Multiple Clients Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\RestaurantClient\\Domain\\Events\\RestaurantClientCreatedEvent (multiple instances)",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "cmd-bulk-insert-clients",
+              "type": "INBOUND",
+              "title": "Bulk Insert Restaurant Clients",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["RestaurantClient"]
+    },
+    {
+      "id": "slice-9-view-restaurant-clients",
+      "status": "Created",
+      "index": 9,
+      "title": "View Restaurant Clients",
+      "context": "Retrieve list of clients for a specific restaurant with pagination support for display or processing",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [
+        {
+          "id": "evt-restaurant-client-created",
+          "title": "Restaurant Client Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\RestaurantClient\\Domain\\Events\\RestaurantClientCreatedEvent",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "rm-restaurant-clients-list",
+              "type": "OUTBOUND",
+              "title": "Restaurant Clients List",
+              "elementType": "READMODEL"
+            }
+          ]
+        }
+      ],
+      "readmodels": [
+        {
+          "id": "rm-restaurant-clients-list",
+          "title": "Restaurant Clients List",
+          "type": "READMODEL",
+          "description": "CoverManager\\Core\\RestaurantClient\\Application\\Queries\\Common\\RestaurantClientDto",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-client-created",
+              "type": "INBOUND",
+              "title": "Restaurant Client Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["RestaurantClient"]
+    },
+    {
+      "id": "slice-10-update-restaurant-client",
+      "status": "Created",
+      "index": 10,
+      "title": "Update Restaurant Client",
+      "context": "External system updates client information including identification, preferences, statistics, marketing subscription, and custom properties. Update is skipped if data is identical to prevent unnecessary events",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-update-restaurant-client",
+          "title": "Update Restaurant Client",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\RestaurantClient\\Application\\Commands\\Update\\UpdateRestaurantClientCommand",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-client-updated",
+              "type": "OUTBOUND",
+              "title": "Restaurant Client Updated",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-client-updated",
+          "title": "Restaurant Client Updated",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\RestaurantClient\\Domain\\Events\\RestaurantClientUpdatedEvent",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "cmd-update-restaurant-client",
+              "type": "INBOUND",
+              "title": "Update Restaurant Client",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["RestaurantClient"]
+    },
+    {
+      "id": "slice-11-delete-restaurant-client",
+      "status": "Created",
+      "index": 11,
+      "title": "Delete Restaurant Client",
+      "context": "Mark restaurant client as deleted (soft delete) by changing status to DELETED",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "cmd-delete-restaurant-client",
+          "title": "Delete Restaurant Client",
+          "type": "COMMAND",
+          "description": "CoverManager\\Core\\RestaurantClient\\Application\\Commands\\Delete\\DeleteRestaurantClientCommand",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-client-status-updated",
+              "type": "OUTBOUND",
+              "title": "Restaurant Client Status Updated",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-restaurant-client-status-updated",
+          "title": "Restaurant Client Status Updated",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\RestaurantClient\\Domain\\Events\\RestaurantClientUpdatedEvent",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "cmd-delete-restaurant-client",
+              "type": "INBOUND",
+              "title": "Delete Restaurant Client",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["RestaurantClient"]
+    },
+    {
+      "id": "slice-12-view-client-by-app-id",
+      "status": "Created",
+      "index": 12,
+      "title": "View Client By App ID",
+      "context": "Find and retrieve a specific restaurant client using the external application's client identifier",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [
+        {
+          "id": "evt-restaurant-client-created",
+          "title": "Restaurant Client Created",
+          "type": "EVENT",
+          "description": "CoverManager\\Core\\RestaurantClient\\Domain\\Events\\RestaurantClientCreatedEvent",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "rm-client-by-app-id",
+              "type": "OUTBOUND",
+              "title": "Client By App ID",
+              "elementType": "READMODEL"
+            }
+          ]
+        }
+      ],
+      "readmodels": [
+        {
+          "id": "rm-client-by-app-id",
+          "title": "Client By App ID",
+          "type": "READMODEL",
+          "description": "CoverManager\\Core\\RestaurantClient\\Application\\Queries\\FindRestaurantClient\\FindRestaurantClientByAppQuery",
+          "fields": [],
+          "aggregate": "RestaurantClient",
+          "dependencies": [
+            {
+              "id": "evt-restaurant-client-created",
+              "type": "INBOUND",
+              "title": "Restaurant Client Created",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "External System",
+          "authzRequired": true
+        }
+      ],
+      "aggregates": ["RestaurantClient"]
+    },
+    {
+      "id": "slice-13-monitor-queue-health",
+      "status": "Created",
+      "index": 13,
+      "title": "Monitor Queue Health",
+      "context": "Internal monitoring endpoint to check queue status including pending, processing, failed, and completed jobs for operational visibility",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [],
+      "readmodels": [
+        {
+          "id": "rm-queue-info",
+          "title": "Queue Information",
+          "type": "READMODEL",
+          "description": "Apps\\Api\\Internal\\Queue\\QueueInfoRes",
+          "fields": [],
+          "aggregate": "Queue",
+          "dependencies": []
+        }
+      ],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [
+        {
+          "name": "Internal System",
+          "authzRequired": false
+        }
+      ],
+      "aggregates": ["Queue"]
+    }
+  ]
+}
+

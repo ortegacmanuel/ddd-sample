@@ -1,0 +1,674 @@
+{
+  "slices": [
+    {
+      "id": "slice-13-monitor-queue-health",
+      "status": "Created",
+      "index": 13,
+      "title": "Monitor Queue Health",
+      "context": "Internal monitoring endpoint to check queue status including pending, processing, failed, delayed jobs, active workers, and jobs processed today. Uses Redis to query Laravel queue state and system processes for worker count. No authentication required for internal monitoring.",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [],
+      "readmodels": [
+        {
+          "id": "rm-queue-info",
+          "title": "Queue Information",
+          "type": "READMODEL",
+          "description": "Apps\\Api\\Internal\\Queue\\QueueInfoAction - Returns real-time queue health metrics from Redis and system processes",
+          "fields": [
+            {
+              "name": "pending",
+              "type": "Int",
+              "example": 150,
+              "optional": false,
+              "mapping": "Redis: llen('queues:default')"
+            },
+            {
+              "name": "processing",
+              "type": "Int",
+              "example": 5,
+              "optional": false,
+              "mapping": "Redis: zcount('queues:default:reserved', '-inf', '+inf')"
+            },
+            {
+              "name": "failed",
+              "type": "Int",
+              "example": 3,
+              "optional": false,
+              "mapping": "Redis: get('queue_jobs_failed:default:today:2024-01-15')"
+            },
+            {
+              "name": "delayed",
+              "type": "Int",
+              "example": 12,
+              "optional": false,
+              "mapping": "Redis: zcount('queues:default:delayed', '-inf', '+inf')"
+            },
+            {
+              "name": "workers",
+              "type": "Int",
+              "example": 10,
+              "optional": false,
+              "mapping": "System: ps aux | grep 'queue:work' | grep -v 'grep'"
+            },
+            {
+              "name": "processedToday",
+              "type": "Int",
+              "example": 2543,
+              "optional": false,
+              "mapping": "Redis: get('queue_jobs_completed:default:today:2024-01-15')"
+            }
+          ],
+          "aggregate": "Queue",
+          "apiEndpoint": "GET /api/internal/queue/info",
+          "dependencies": []
+        }
+      ],
+      "screens": [],
+      "screenImages": [],
+      "processors": [],
+      "tables": [
+        {
+          "id": "tbl-redis-queue-keys",
+          "title": "Redis Queue Keys (Infrastructure)",
+          "fields": [
+            {
+              "name": "queues:{queueName}",
+              "type": "String",
+              "example": "queues:default",
+              "mapping": "List - Pending jobs waiting to be processed"
+            },
+            {
+              "name": "queues:{queueName}:reserved",
+              "type": "String",
+              "example": "queues:default:reserved",
+              "mapping": "Sorted Set - Jobs currently being processed by workers"
+            },
+            {
+              "name": "queues:{queueName}:delayed",
+              "type": "String",
+              "example": "queues:default:delayed",
+              "mapping": "Sorted Set - Jobs scheduled for future execution"
+            },
+            {
+              "name": "queue_jobs_completed:{queueName}:today:{date}",
+              "type": "String",
+              "example": "queue_jobs_completed:default:today:2024-01-15",
+              "mapping": "Counter - Incremented on each JobProcessed event"
+            },
+            {
+              "name": "queue_jobs_failed:{queueName}:today:{date}",
+              "type": "String",
+              "example": "queue_jobs_failed:default:today:2024-01-15",
+              "mapping": "Counter - Incremented on each JobFailed event"
+            }
+          ]
+        }
+      ],
+      "specifications": [
+        {
+          "id": "spec-queue-health-real-time",
+          "title": "Queue health metrics reflect real-time state",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-queue-1",
+              "title": "Queue has active jobs",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "fields": [],
+              "examples": [
+                {
+                  "pendingJobs": 150,
+                  "processingJobs": 5,
+                  "delayedJobs": 12,
+                  "processedToday": 2543,
+                  "failedToday": 3
+                }
+              ]
+            }
+          ],
+          "when": [],
+          "then": [
+            {
+              "id": "spec-then-queue-1",
+              "title": "Queue Info returned with current state",
+              "type": "SPEC_READMODEL",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "rm-queue-info",
+              "fields": [],
+              "examples": [
+                {
+                  "pending": 150,
+                  "processing": 5,
+                  "failed": 3,
+                  "delayed": 12,
+                  "workers": 10,
+                  "processedToday": 2543
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Queue health endpoint queries Redis directly for real-time metrics. No caching to ensure accuracy for operational monitoring."
+            }
+          ],
+          "linkedId": "slice-13-monitor-queue-health"
+        },
+        {
+          "id": "spec-job-tracking-lifecycle",
+          "title": "Job completion and failure tracking via event listeners",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-job-1",
+              "title": "Job is dispatched to queue",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "fields": [],
+              "examples": [
+                {
+                  "commandDispatchedAsync": true,
+                  "queueName": "default",
+                  "dateToday": "2024-01-15"
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "id": "spec-when-job-1",
+              "title": "Job processed successfully",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 2,
+              "fields": [],
+              "examples": [
+                {
+                  "event": "JobProcessed",
+                  "queueName": "default"
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-job-1",
+              "title": "Processed counter incremented",
+              "type": "SPEC_READMODEL",
+              "index": 1,
+              "specRow": 3,
+              "fields": [],
+              "examples": [
+                {
+                  "redisKey": "queue_jobs_completed:default:today:2024-01-15",
+                  "counterIncremented": true
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: TrackJobCompletion listener increments Redis counter on JobProcessed event. TrackJobFailed listener increments failure counter on JobFailed event. Counters are date-specific and reset daily."
+            }
+          ],
+          "linkedId": "slice-13-monitor-queue-health"
+        },
+        {
+          "id": "spec-worker-count-system-level",
+          "title": "Worker count determined from system processes",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-worker-1",
+              "title": "Multiple queue workers running",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "fields": [],
+              "examples": [
+                {
+                  "workersStarted": 10,
+                  "command": "php artisan queue:work"
+                }
+              ]
+            }
+          ],
+          "when": [],
+          "then": [
+            {
+              "id": "spec-then-worker-1",
+              "title": "Worker count reflects running processes",
+              "type": "SPEC_READMODEL",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "rm-queue-info",
+              "fields": [],
+              "examples": [
+                {
+                  "workers": 10,
+                  "detectionMethod": "ps aux | grep 'queue:work' | grep -v 'grep'"
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Worker count is determined by counting system processes matching 'queue:work'. This provides real-time visibility into active queue workers for operational monitoring and alerting."
+            }
+          ],
+          "linkedId": "slice-13-monitor-queue-health"
+        },
+        {
+          "id": "spec-queue-monitoring-no-auth",
+          "title": "Internal monitoring endpoint has no authentication",
+          "vertical": false,
+          "given": [],
+          "when": [
+            {
+              "id": "spec-when-monitor-1",
+              "title": "Request queue info without auth",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 1,
+              "fields": [],
+              "examples": [
+                {
+                  "endpoint": "GET /api/internal/queue/info",
+                  "authHeader": null
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-monitor-1",
+              "title": "Queue info returned successfully",
+              "type": "SPEC_READMODEL",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "rm-queue-info",
+              "fields": [],
+              "examples": [
+                {
+                  "status": 200,
+                  "dataReturned": true
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Queue monitoring endpoint is not protected by machine-token middleware (unlike other API endpoints). This allows internal monitoring tools, health checks, and alerting systems to query queue status without authentication."
+            }
+          ],
+          "linkedId": "slice-13-monitor-queue-health"
+        },
+        {
+          "id": "spec-daily-counter-reset",
+          "title": "Job counters are date-specific and reset daily",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-counter-1",
+              "title": "Jobs processed on previous day",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "fields": [],
+              "examples": [
+                {
+                  "date": "2024-01-14",
+                  "processedCount": 5000
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "id": "spec-when-counter-1",
+              "title": "New day starts",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 2,
+              "fields": [],
+              "examples": [
+                {
+                  "date": "2024-01-15",
+                  "newDayStarted": true
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-counter-1",
+              "title": "New counter starts at zero",
+              "type": "SPEC_READMODEL",
+              "index": 1,
+              "specRow": 3,
+              "linkedId": "rm-queue-info",
+              "fields": [],
+              "examples": [
+                {
+                  "processedToday": 0,
+                  "failedToday": 0,
+                  "previousDayCounterPreserved": true
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: Redis counters are date-specific (YYYY-MM-DD). Each day gets new counters starting from zero. Previous day counters remain in Redis for historical tracking. This allows daily metrics without manual resets."
+            }
+          ],
+          "linkedId": "slice-13-monitor-queue-health"
+        }
+      ],
+      "actors": [
+        {
+          "name": "Internal System",
+          "authzRequired": false
+        },
+        {
+          "name": "Monitoring Tool",
+          "authzRequired": false
+        },
+        {
+          "name": "Health Check",
+          "authzRequired": false
+        }
+      ],
+      "aggregates": ["Queue"]
+    },
+    {
+      "id": "slice-13a-async-command-dispatch",
+      "status": "Created",
+      "index": 14,
+      "title": "Dispatch Command to Queue (Async)",
+      "context": "Commands implementing CommandJobInterface can be dispatched asynchronously to the queue system. CommandBus wraps the command with QueueHandler and dispatches to configured queue (default) with retry backoff strategy.",
+      "sliceType": "AUTOMATION",
+      "commands": [
+        {
+          "id": "cmd-dispatch-async",
+          "title": "Dispatch Command Async",
+          "type": "COMMAND",
+          "description": "CoverManager\\Shared\\Framework\\Infrastructure\\Bus\\CommandBus\\SimpleCommandBus::dispatchAsync - Wraps command in QueueHandler for async execution",
+          "fields": [
+            {
+              "name": "command",
+              "type": "Custom",
+              "example": "CreateRestaurantClientCommand",
+              "optional": false
+            },
+            {
+              "name": "async",
+              "type": "Boolean",
+              "example": true,
+              "optional": false
+            }
+          ],
+          "aggregate": "Queue",
+          "dependencies": [
+            {
+              "id": "evt-job-queued",
+              "type": "OUTBOUND",
+              "title": "Job Queued",
+              "elementType": "EVENT"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-job-queued",
+          "title": "Job Queued",
+          "type": "EVENT",
+          "description": "Laravel Queue System - Job added to Redis queue for processing",
+          "fields": [
+            {
+              "name": "handler",
+              "type": "String",
+              "example": "CreateRestaurantClientHandler",
+              "optional": false
+            },
+            {
+              "name": "command",
+              "type": "Custom",
+              "example": "CreateRestaurantClientCommand (serialized)",
+              "optional": false
+            },
+            {
+              "name": "queue",
+              "type": "String",
+              "example": "default",
+              "optional": false
+            },
+            {
+              "name": "backoff",
+              "type": "Custom",
+              "example": [60, 120],
+              "optional": false,
+              "cardinality": "List"
+            },
+            {
+              "name": "delay",
+              "type": "Int",
+              "example": 0,
+              "optional": true
+            }
+          ],
+          "aggregate": "Queue",
+          "dependencies": [
+            {
+              "id": "cmd-dispatch-async",
+              "type": "INBOUND",
+              "title": "Dispatch Command Async",
+              "elementType": "COMMAND"
+            },
+            {
+              "id": "proc-queue-worker",
+              "type": "OUTBOUND",
+              "title": "Queue Worker",
+              "elementType": "AUTOMATION"
+            }
+          ]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "processors": [
+        {
+          "id": "proc-queue-worker",
+          "title": "Queue Worker",
+          "type": "AUTOMATION",
+          "description": "CoverManager\\Shared\\Framework\\Infrastructure\\Bus\\CommandBus\\QueueHandler - Background worker processes queued commands",
+          "fields": [
+            {
+              "name": "handler",
+              "type": "String",
+              "example": "CreateRestaurantClientHandler"
+            },
+            {
+              "name": "command",
+              "type": "Custom",
+              "example": "CreateRestaurantClientCommand"
+            }
+          ],
+          "aggregate": "Queue",
+          "dependencies": [
+            {
+              "id": "evt-job-queued",
+              "type": "INBOUND",
+              "title": "Job Queued",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "cmd-execute-handler",
+              "type": "OUTBOUND",
+              "title": "Execute Handler",
+              "elementType": "COMMAND"
+            }
+          ]
+        }
+      ],
+      "tables": [],
+      "specifications": [
+        {
+          "id": "spec-async-dispatch-retry",
+          "title": "Async commands have retry backoff strategy",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-async-1",
+              "title": "Command implements CommandJobInterface",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "fields": [],
+              "examples": [
+                {
+                  "command": "CreateRestaurantClientCommand",
+                  "implementsJobInterface": true
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "id": "spec-when-async-1",
+              "title": "Dispatch command async",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 2,
+              "linkedId": "cmd-dispatch-async",
+              "fields": [],
+              "examples": [
+                {
+                  "dispatchAsync": true
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-async-1",
+              "title": "Job queued with retry backoff",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 3,
+              "linkedId": "evt-job-queued",
+              "fields": [],
+              "examples": [
+                {
+                  "queue": "default",
+                  "backoff": [60, 120],
+                  "retryStrategy": "60s then 120s delays"
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: QueueHandler implements retry backoff [60, 120] - first retry after 60 seconds, second after 120 seconds. This prevents overwhelming the system during failures while ensuring eventual processing."
+            }
+          ],
+          "linkedId": "slice-13a-async-command-dispatch"
+        },
+        {
+          "id": "spec-command-job-interface",
+          "title": "Commands can specify queue, delay, and whether to queue",
+          "vertical": false,
+          "given": [],
+          "when": [],
+          "then": [],
+          "comments": [
+            {
+              "description": "Business Rule: Commands implementing CommandJobInterface can specify: getQueue() for queue name (from QueueEnum), shouldQueue() for conditional queueing, getDelay() for delayed execution. CommandBus respects these settings when dispatching."
+            }
+          ],
+          "linkedId": "slice-13a-async-command-dispatch"
+        },
+        {
+          "id": "spec-queue-worker-processes",
+          "title": "Queue workers deserialize and execute commands",
+          "vertical": false,
+          "given": [
+            {
+              "id": "spec-given-worker-1",
+              "title": "Job in queue",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 1,
+              "linkedId": "evt-job-queued",
+              "fields": [],
+              "examples": [
+                {
+                  "handler": "CreateRestaurantClientHandler",
+                  "command": "CreateRestaurantClientCommand (serialized)"
+                }
+              ]
+            }
+          ],
+          "when": [
+            {
+              "id": "spec-when-worker-1",
+              "title": "Worker picks up job",
+              "type": "SPEC_COMMAND",
+              "index": 1,
+              "specRow": 2,
+              "fields": [],
+              "linkedId": "proc-queue-worker",
+              "examples": [
+                {
+                  "workerProcessing": true
+                }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "id": "spec-then-worker-1",
+              "title": "Handler executed with command",
+              "type": "SPEC_EVENT",
+              "index": 1,
+              "specRow": 3,
+              "fields": [],
+              "examples": [
+                {
+                  "handlerInvoked": true,
+                  "commandDeserialized": true,
+                  "jobProcessedEventFired": true
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "description": "Business Rule: QueueHandler::handle() resolves handler from container, deserializes command, and invokes handler. On success fires JobProcessed event (tracked by TrackJobCompletion). On failure fires JobFailed event (tracked by TrackJobFailed)."
+            }
+          ],
+          "linkedId": "slice-13a-async-command-dispatch"
+        }
+      ],
+      "actors": [
+        {
+          "name": "Command Bus",
+          "authzRequired": false
+        },
+        {
+          "name": "Queue Worker Process",
+          "authzRequired": false
+        }
+      ],
+      "aggregates": ["Queue"]
+    }
+  ]
+}
+
