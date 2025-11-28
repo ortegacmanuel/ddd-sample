@@ -1,0 +1,1711 @@
+{
+  "slices": [
+    {
+      "id": "3458764649464864181",
+      "status": "Created",
+      "index": 1,
+      "title": "slice: Create Restaurant",
+      "context": "Restaurant",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "3458764649464864173",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Create Restaurant",
+          "title": "Create Restaurant",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "cardinality": "Single"
+            },
+            {
+              "name": "appRestaurantId",
+              "type": "Custom",
+              "example": {
+                "id": "rest-12345",
+                "app": "cover-manager"
+              },
+              "subfields": [
+                {
+                  "name": "app",
+                  "type": "String",
+                  "example": "cover-manager"
+                },
+                {
+                  "name": "id",
+                  "type": "String",
+                  "example": "rest-12345"
+                }
+              ],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "example": "La Bella Italia Restaurant",
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "COMMAND",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864162",
+              "type": "OUTBOUND",
+              "title": "Restaurant Created",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "3458764649514061980",
+              "type": "INBOUND",
+              "title": "create restaurant endpoint",
+              "elementType": "SCREEN"
+            },
+            {
+              "id": "3458764649513790200",
+              "type": "INBOUND",
+              "title": "create restaurant endpoint",
+              "elementType": "API"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "projection": "events.forEach((eventData)=>{\n    let event = eventData.data\n   switch(eventData.type) {\n   \n      case 'APIEvent':\n        // result.enabled=true\n    \treturn;\n        \n    }}\n  )\n    ",
+            "placement": "MAIN",
+            "initialValue": true,
+            "order": 99,
+            "activeByDefault": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "3458764649464864162",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Create Restaurant",
+          "title": "Restaurant Created",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "cardinality": "Single"
+            },
+            {
+              "name": "appRestaurantId",
+              "type": "Custom",
+              "example": {
+                "id": "rest-12345",
+                "app": "cover-manager"
+              },
+              "subfields": [
+                {
+                  "name": "app",
+                  "type": "String",
+                  "example": "cover-manager"
+                },
+                {
+                  "name": "id",
+                  "type": "String",
+                  "example": "rest-12345"
+                }
+              ],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "example": "La Bella Italia Restaurant",
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "example": "inactive",
+              "generated": true,
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "EVENT",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864340",
+              "type": "OUTBOUND",
+              "title": "Restaurants",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "3458764649464864173",
+              "type": "INBOUND",
+              "title": "Create Restaurant",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "readmodels": [],
+      "screens": [
+        {
+          "id": "3458764649514061980",
+          "tags": [],
+          "groupId": "3458764649514061992",
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Create Restaurant",
+          "title": "create restaurant endpoint",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "cardinality": "Single"
+            },
+            {
+              "name": "appRestaurantId",
+              "type": "Custom",
+              "example": {
+                "id": "rest-12345",
+                "app": "cover-manager"
+              },
+              "subfields": [
+                {
+                  "name": "app",
+                  "type": "String",
+                  "example": "cover-manager"
+                },
+                {
+                  "name": "id",
+                  "type": "String",
+                  "example": "rest-12345"
+                }
+              ],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "example": "La Bella Italia Restaurant",
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "SCREEN",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864173",
+              "type": "OUTBOUND",
+              "title": "Create Restaurant",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "placement": "MAIN",
+            "pageTemplate": "        <div>\n            <div className=\"columns\">\n                <main className=\"column is-9\">\n                <%- main%>\n                </main>\n                <aside className=\"column is-3\">\n                  <%- aside %>\n                </aside>\n            </div>\n        </div>",
+            "order": 99,
+            "activeByDefault": false
+          }
+        }
+      ],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "vertical": false,
+          "id": "3458764649512253238",
+          "sliceName": "<p>slice: Create Restaurant</p>",
+          "title": "spec: Create Restaurant",
+          "given": [],
+          "when": [
+            {
+              "title": "Create Restaurant",
+              "tags": [],
+              "id": "3458764649512253239",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_COMMAND",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "idAttribute": true,
+                  "subfields": []
+                },
+                {
+                  "name": "appRestaurantId",
+                  "type": "Custom",
+                  "example": {
+                    "id": "rest-12345",
+                    "app": "cover-manager"
+                  },
+                  "subfields": [
+                    {
+                      "name": "app",
+                      "type": "String",
+                      "example": "cover-manager"
+                    },
+                    {
+                      "name": "id",
+                      "type": "String",
+                      "example": "rest-12345"
+                    }
+                  ]
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia Restaurant",
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864173"
+            }
+          ],
+          "then": [
+            {
+              "title": "Restaurant Created",
+              "tags": [],
+              "id": "3458764649512253245",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "idAttribute": true,
+                  "subfields": []
+                },
+                {
+                  "name": "appRestaurantId",
+                  "type": "Custom",
+                  "example": {
+                    "id": "rest-12345",
+                    "app": "cover-manager"
+                  },
+                  "subfields": [
+                    {
+                      "name": "app",
+                      "type": "String",
+                      "example": "cover-manager"
+                    },
+                    {
+                      "name": "id",
+                      "type": "String",
+                      "example": "rest-12345"
+                    }
+                  ]
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia Restaurant",
+                  "subfields": []
+                },
+                {
+                  "name": "status",
+                  "type": "String",
+                  "example": "inactive",
+                  "generated": true,
+                  "cardinality": "Single",
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864162"
+            }
+          ],
+          "comments": [],
+          "linkedId": "3458764649464864181"
+        }
+      ],
+      "actors": [],
+      "aggregates": [
+        "restaurant"
+      ]
+    },
+    {
+      "id": "3458764649464864350",
+      "status": "Created",
+      "index": 3,
+      "title": "slice: Create Restaurant - Restaurans view",
+      "context": "Restaurant",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [],
+      "readmodels": [
+        {
+          "id": "3458764649464864340",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Create Restaurant - Restaurans view",
+          "title": "Restaurants",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "cardinality": "Single"
+            },
+            {
+              "name": "appRestaurantId",
+              "type": "Custom",
+              "example": {
+                "id": "rest-12345",
+                "app": "cover-manager"
+              },
+              "subfields": [
+                {
+                  "name": "app",
+                  "type": "String",
+                  "example": "cover-manager"
+                },
+                {
+                  "name": "id",
+                  "type": "String",
+                  "example": "rest-12345"
+                }
+              ],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "example": "La Bella Italia Restaurant",
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "status",
+              "type": "String",
+              "example": "inactive",
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "READMODEL",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649514434456",
+              "type": "OUTBOUND",
+              "title": "Restaurants",
+              "elementType": "SCREEN"
+            },
+            {
+              "id": "3458764649514434247",
+              "type": "OUTBOUND",
+              "title": "Restaurants",
+              "elementType": "API"
+            },
+            {
+              "id": "3458764649666089790",
+              "type": "INBOUND",
+              "title": "Restaurant Archived",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "3458764649464864821",
+              "type": "INBOUND",
+              "title": "Restaurant Deleted",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "3458764649464864733",
+              "type": "INBOUND",
+              "title": "Restaurant Deactivated",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "3458764649464864609",
+              "type": "INBOUND",
+              "title": "Restaurant Activated",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "3458764649464864496",
+              "type": "INBOUND",
+              "title": "Restaurant Updated",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "3458764649464864162",
+              "type": "INBOUND",
+              "title": "Restaurant Created",
+              "elementType": "EVENT"
+            }
+          ],
+          "listElement": true,
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "projection": "events.forEach((eventData)=>{\n    let event = eventData.data\n    switch(eventData.type) {\n   \n       \tcase 'RestaurantCreatedEvent':\n\t\t\tthis.resultList.push({\n\t\t\trestaurantId:event.restaurantId,\n\t\t\tappRestaurantId:event.appRestaurantId,\n\t\t\tname:event.name,\n\t\t\tstatus:event.status\n\t\t})\n    \treturn;\n        \n       \tcase 'RestaurantUpdatedEvent':\n\t\t\tthis.resultList.push({\n\t\t\trestaurantId:event.restaurantId,\n\t\t\tname:event.name\n\t\t})\n    \treturn;\n        \n       \tcase 'RestaurantActivatedEvent':\n\t\t\tthis.resultList.push({\n\t\t})\n    \treturn;\n        \n       \tcase 'RestaurantDeactivatedEvent':\n\t\t\tthis.resultList.push({\n\t\t})\n    \treturn;\n        \n       \tcase 'RestaurantDeletedEvent':\n\t\t\tthis.resultList.push({\n\t\t\tstatus:event.status\n\t\t})\n    \treturn;\n        \n    }\n})",
+            "placement": "MAIN",
+            "order": 99,
+            "activeByDefault": false
+          }
+        }
+      ],
+      "screens": [
+        {
+          "id": "3458764649514434456",
+          "tags": [],
+          "groupId": "3458764649514434470",
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Create Restaurant - Restaurans view",
+          "title": "Restaurants",
+          "fields": [],
+          "type": "SCREEN",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864340",
+              "type": "INBOUND",
+              "title": "Restaurants",
+              "elementType": "READMODEL"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "placement": "MAIN",
+            "pageTemplate": "        <div>\n            <div className=\"columns\">\n                <main className=\"column is-9\">\n                <%- main%>\n                </main>\n                <aside className=\"column is-3\">\n                  <%- aside %>\n                </aside>\n            </div>\n        </div>",
+            "order": 99,
+            "activeByDefault": false
+          }
+        }
+      ],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "vertical": false,
+          "id": "3458764649512253819",
+          "sliceName": "slice: Create Restaurant - Restaurans view",
+          "title": "spec: Create Restaurant - Restaurans view",
+          "given": [
+            {
+              "title": "Restaurant Created",
+              "tags": [],
+              "id": "3458764649512253839",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "idAttribute": true,
+                  "subfields": []
+                },
+                {
+                  "name": "appRestaurantId",
+                  "type": "Custom",
+                  "example": {
+                    "id": "rest-12345",
+                    "app": "cover-manager"
+                  },
+                  "subfields": [
+                    {
+                      "name": "app",
+                      "type": "String",
+                      "example": "cover-manager"
+                    },
+                    {
+                      "name": "id",
+                      "type": "String",
+                      "example": "rest-12345"
+                    }
+                  ]
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia Restaurant",
+                  "subfields": []
+                },
+                {
+                  "name": "status",
+                  "type": "String",
+                  "example": "inactive",
+                  "generated": true,
+                  "cardinality": "Single",
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864162"
+            }
+          ],
+          "when": [],
+          "then": [
+            {
+              "title": "Restaurants",
+              "tags": [],
+              "id": "3458764649512253825",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_READMODEL",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "idAttribute": true,
+                  "subfields": []
+                },
+                {
+                  "name": "appRestaurantId",
+                  "type": "Custom",
+                  "example": {
+                    "id": "rest-12345",
+                    "app": "cover-manager"
+                  },
+                  "subfields": [
+                    {
+                      "name": "app",
+                      "type": "String",
+                      "example": "cover-manager"
+                    },
+                    {
+                      "name": "id",
+                      "type": "String",
+                      "example": "rest-12345"
+                    }
+                  ]
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia Restaurant",
+                  "subfields": []
+                },
+                {
+                  "name": "status",
+                  "type": "String",
+                  "example": "inactive",
+                  "cardinality": "Single",
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864340"
+            }
+          ],
+          "comments": [],
+          "linkedId": "3458764649464864350"
+        }
+      ],
+      "actors": [],
+      "aggregates": [
+        "restaurant"
+      ]
+    },
+    {
+      "id": "3458764649464864539",
+      "status": "Created",
+      "index": 5,
+      "title": "slice: Update Restaurant",
+      "context": "Restaurant",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "3458764649464864518",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Update Restaurant",
+          "title": "Update Restaurant",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "String",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "example": "La Bella Italia Ristorante",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "COMMAND",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864496",
+              "type": "OUTBOUND",
+              "title": "Restaurant Updated",
+              "elementType": "EVENT"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "3458764649464864496",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Update Restaurant",
+          "title": "Restaurant Updated",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "String",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "cardinality": "Single",
+              "idAttribute": true
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "example": "La Bella Italia Ristorante",
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "EVENT",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864340",
+              "type": "OUTBOUND",
+              "title": "Restaurants",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "3458764649464864518",
+              "type": "INBOUND",
+              "title": "Update Restaurant",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "vertical": false,
+          "id": "3458764649512690191",
+          "sliceName": "<p>slice: Update Restaurant</p>",
+          "title": "spec: Update Restaurant",
+          "given": [
+            {
+              "title": "Restaurant Created",
+              "tags": [],
+              "id": "3458764649512690210",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "idAttribute": true,
+                  "subfields": []
+                },
+                {
+                  "name": "appRestaurantId",
+                  "type": "Custom",
+                  "example": {
+                    "id": "rest-12345",
+                    "app": "cover-manager"
+                  },
+                  "subfields": [
+                    {
+                      "name": "app",
+                      "type": "String",
+                      "example": "cover-manager"
+                    },
+                    {
+                      "name": "id",
+                      "type": "String",
+                      "example": "rest-12345"
+                    }
+                  ]
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia Restaurant",
+                  "subfields": []
+                },
+                {
+                  "name": "status",
+                  "type": "String",
+                  "example": "inactive",
+                  "generated": true,
+                  "cardinality": "Single",
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864162"
+            }
+          ],
+          "when": [
+            {
+              "title": "Update Restaurant",
+              "tags": [],
+              "id": "3458764649512690193",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_COMMAND",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "String",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia Ristorante",
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864518"
+            }
+          ],
+          "then": [
+            {
+              "title": "Restaurant Updated",
+              "tags": [],
+              "id": "3458764649512690203",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "String",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "subfields": []
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia Ristorante",
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864496"
+            }
+          ],
+          "comments": [],
+          "linkedId": "3458764649464864539"
+        }
+      ],
+      "actors": [],
+      "aggregates": [
+        "restaurant"
+      ]
+    },
+    {
+      "id": "3458764649464864632",
+      "status": "Created",
+      "index": 7,
+      "title": "slice: Activate Restaurant",
+      "context": "Restaurant",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "3458764649464864626",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Activate Restaurant",
+          "title": "Activate Restaurant",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "subfields": [],
+              "idAttribute": true,
+              "cardinality": "Single"
+            }
+          ],
+          "type": "COMMAND",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864609",
+              "type": "OUTBOUND",
+              "title": "Restaurant Activated",
+              "elementType": "EVENT"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "3458764649464864609",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Activate Restaurant",
+          "title": "Restaurant Activated",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "cardinality": "Single"
+            }
+          ],
+          "type": "EVENT",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864340",
+              "type": "OUTBOUND",
+              "title": "Restaurants",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "3458764649464864626",
+              "type": "INBOUND",
+              "title": "Activate Restaurant",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "vertical": false,
+          "id": "3458764649512880457",
+          "sliceName": "<p>slice: Activate Restaurant</p>",
+          "title": "spec: Activate Restaurant",
+          "given": [
+            {
+              "title": "Restaurant Created",
+              "tags": [],
+              "id": "3458764649512880465",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "idAttribute": true,
+                  "subfields": []
+                },
+                {
+                  "name": "appRestaurantId",
+                  "type": "Custom",
+                  "example": {
+                    "id": "rest-12345",
+                    "app": "cover-manager"
+                  },
+                  "subfields": [
+                    {
+                      "name": "app",
+                      "type": "String",
+                      "example": "cover-manager"
+                    },
+                    {
+                      "name": "id",
+                      "type": "String",
+                      "example": "rest-12345"
+                    }
+                  ]
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia Restaurant",
+                  "subfields": []
+                },
+                {
+                  "name": "status",
+                  "type": "String",
+                  "example": "inactive",
+                  "generated": true,
+                  "cardinality": "Single",
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864162"
+            }
+          ],
+          "when": [
+            {
+              "title": "Activate Restaurant",
+              "tags": [],
+              "id": "3458764649512880459",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_COMMAND",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "subfields": [],
+                  "idAttribute": true
+                }
+              ],
+              "linkedId": "3458764649464864626"
+            }
+          ],
+          "then": [
+            {
+              "title": "Restaurant Activated",
+              "tags": [],
+              "id": "3458764649512880462",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "idAttribute": true,
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864609"
+            }
+          ],
+          "comments": [],
+          "linkedId": "3458764649464864632"
+        }
+      ],
+      "actors": [],
+      "aggregates": [
+        "restaurant"
+      ]
+    },
+    {
+      "id": "3458764649464864761",
+      "status": "Created",
+      "index": 9,
+      "title": "slice: Deactivate Restaurant",
+      "context": "Restaurant",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "3458764649464864750",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Deactivate Restaurant",
+          "title": "Deactivate Restaurant",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "subfields": [],
+              "idAttribute": true,
+              "cardinality": "Single"
+            }
+          ],
+          "type": "COMMAND",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864733",
+              "type": "OUTBOUND",
+              "title": "Restaurant Deactivated",
+              "elementType": "EVENT"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "3458764649464864733",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Deactivate Restaurant",
+          "title": "Restaurant Deactivated",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": true,
+              "cardinality": "Single"
+            }
+          ],
+          "type": "EVENT",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864340",
+              "type": "OUTBOUND",
+              "title": "Restaurants",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "3458764649464864750",
+              "type": "INBOUND",
+              "title": "Deactivate Restaurant",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "vertical": false,
+          "id": "3458764649513061712",
+          "sliceName": "<p>slice: Deactivate Restaurant</p>",
+          "title": "spec: Deactivate Restaurant",
+          "given": [
+            {
+              "title": "Restaurant Created",
+              "tags": [],
+              "id": "3458764649513061737",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "idAttribute": true,
+                  "subfields": []
+                },
+                {
+                  "name": "appRestaurantId",
+                  "type": "Custom",
+                  "example": {
+                    "id": "rest-12345",
+                    "app": "cover-manager"
+                  },
+                  "subfields": [
+                    {
+                      "name": "app",
+                      "type": "String",
+                      "example": "cover-manager"
+                    },
+                    {
+                      "name": "id",
+                      "type": "String",
+                      "example": "rest-12345"
+                    }
+                  ]
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia Restaurant",
+                  "subfields": []
+                },
+                {
+                  "name": "status",
+                  "type": "String",
+                  "example": "inactive",
+                  "generated": true,
+                  "cardinality": "Single",
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864162"
+            }
+          ],
+          "when": [
+            {
+              "title": "Deactivate Restaurant",
+              "tags": [],
+              "id": "3458764649513061718",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_COMMAND",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "subfields": [],
+                  "idAttribute": true
+                }
+              ],
+              "linkedId": "3458764649464864750"
+            }
+          ],
+          "then": [
+            {
+              "title": "Restaurant Deactivated",
+              "tags": [],
+              "id": "3458764649513061732",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "idAttribute": true,
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864733"
+            }
+          ],
+          "comments": [],
+          "linkedId": "3458764649464864761"
+        }
+      ],
+      "actors": [],
+      "aggregates": [
+        "restaurant"
+      ]
+    },
+    {
+      "id": "3458764649666240684",
+      "status": "Created",
+      "index": 11,
+      "title": "slice: Archive Restaurant",
+      "context": "Restaurant",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "3458764649665862998",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Archive Restaurant",
+          "title": "Archive Restaurant",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "COMMAND",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649666089790",
+              "type": "OUTBOUND",
+              "title": "Restaurant Archived",
+              "elementType": "EVENT"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "3458764649666089790",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Archive Restaurant",
+          "title": "Restaurant Archived",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "EVENT",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864340",
+              "type": "OUTBOUND",
+              "title": "Restaurants",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "3458764649735416132",
+              "type": "OUTBOUND",
+              "title": "Archived Restaurants",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "3458764649665862998",
+              "type": "INBOUND",
+              "title": "Archive Restaurant",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [],
+      "aggregates": [
+        "restaurant"
+      ]
+    },
+    {
+      "id": "3458764649464864847",
+      "status": "Created",
+      "index": 13,
+      "title": "slice: Delete Restaurant",
+      "context": "Restaurant",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "3458764649464864837",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Delete Restaurant",
+          "title": "Delete Restaurant",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "subfields": [],
+              "idAttribute": true,
+              "cardinality": "Single"
+            }
+          ],
+          "type": "COMMAND",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864821",
+              "type": "OUTBOUND",
+              "title": "Restaurant Deleted",
+              "elementType": "EVENT"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "3458764649464864821",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Delete Restaurant",
+          "title": "Restaurant Deleted",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "String",
+              "cardinality": "Single",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "idAttribute": false
+            }
+          ],
+          "type": "EVENT",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649464864340",
+              "type": "OUTBOUND",
+              "title": "Restaurants",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "3458764649464864837",
+              "type": "INBOUND",
+              "title": "Delete Restaurant",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "vertical": false,
+          "id": "3458764649513207082",
+          "sliceName": "<p>slice: Delete Restaurant</p>",
+          "title": "spec: Delete Restaurant",
+          "given": [
+            {
+              "title": "Restaurant Created",
+              "tags": [],
+              "id": "3458764649513207092",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "idAttribute": true,
+                  "subfields": []
+                },
+                {
+                  "name": "appRestaurantId",
+                  "type": "Custom",
+                  "example": {
+                    "id": "rest-12345",
+                    "app": "cover-manager"
+                  },
+                  "subfields": [
+                    {
+                      "name": "app",
+                      "type": "String",
+                      "example": "cover-manager"
+                    },
+                    {
+                      "name": "id",
+                      "type": "String",
+                      "example": "rest-12345"
+                    }
+                  ]
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "example": "La Bella Italia Restaurant",
+                  "subfields": []
+                },
+                {
+                  "name": "status",
+                  "type": "String",
+                  "example": "inactive",
+                  "generated": true,
+                  "cardinality": "Single",
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864162"
+            }
+          ],
+          "when": [
+            {
+              "title": "Delete Restaurant",
+              "tags": [],
+              "id": "3458764649513207085",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_COMMAND",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "UUID",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "subfields": [],
+                  "idAttribute": true
+                }
+              ],
+              "linkedId": "3458764649464864837"
+            }
+          ],
+          "then": [
+            {
+              "title": "Restaurant Deleted",
+              "tags": [],
+              "id": "3458764649513207087",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "restaurantId",
+                  "type": "String",
+                  "cardinality": "Single",
+                  "example": "550e8400-e29b-41d4-a716-446655440000",
+                  "subfields": []
+                }
+              ],
+              "linkedId": "3458764649464864821"
+            }
+          ],
+          "comments": [],
+          "linkedId": "3458764649464864847"
+        }
+      ],
+      "actors": [],
+      "aggregates": [
+        "restaurant"
+      ]
+    },
+    {
+      "id": "3458764649736048518",
+      "status": "Created",
+      "index": 15,
+      "title": "slice: Archived Restaurants SV",
+      "context": "Restaurant",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [],
+      "readmodels": [
+        {
+          "id": "3458764649735416132",
+          "tags": [],
+          "modelContext": "Restaurant",
+          "context": "INTERNAL",
+          "slice": "slice: Archived Restaurants SV",
+          "title": "Archived Restaurants",
+          "fields": [
+            {
+              "name": "restaurantId",
+              "type": "UUID",
+              "example": "550e8400-e29b-41d4-a716-446655440000",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "READMODEL",
+          "description": "",
+          "aggregate": "restaurant",
+          "aggregateDependencies": [
+            "restaurant"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764649666089790",
+              "type": "INBOUND",
+              "title": "Restaurant Archived",
+              "elementType": "EVENT"
+            }
+          ],
+          "listElement": true,
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "screens": [],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [],
+      "aggregates": [
+        "restaurant"
+      ]
+    }
+  ],
+  "flows": [],
+  "aggregates": [
+    {
+      "id": "3458764649464939968",
+      "title": "restaurant",
+      "fields": [],
+      "type": "AGGREGATE"
+    }
+  ],
+  "actors": [],
+  "context": "Restaurant",
+  "codeGen": {
+    "application": "Apps/Api",
+    "rootPackage": "CoverManager",
+    "contextPackage": "Core"
+  },
+  "boardId": "uXjVIxTtmX4=",
+  "sliceGroups": [],
+  "sliceImages": [],
+  "sliceLayouts": []
+}

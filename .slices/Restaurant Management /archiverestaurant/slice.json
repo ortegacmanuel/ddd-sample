@@ -1,0 +1,111 @@
+{
+  "id": "3458764649666240684",
+  "status": "Created",
+  "index": 11,
+  "title": "slice: Archive Restaurant",
+  "context": "Restaurant Management ",
+  "sliceType": "STATE_CHANGE",
+  "commands": [
+    {
+      "id": "3458764649665862998",
+      "tags": [],
+      "modelContext": "Restaurant Management ",
+      "context": "INTERNAL",
+      "slice": "slice: Archive Restaurant",
+      "title": "Archive Restaurant",
+      "fields": [
+        {
+          "name": "restaurantId",
+          "type": "UUID",
+          "example": "550e8400-e29b-41d4-a716-446655440000",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": false
+        }
+      ],
+      "type": "COMMAND",
+      "description": "",
+      "aggregate": "restaurant",
+      "aggregateDependencies": [
+        "restaurant"
+      ],
+      "dependencies": [
+        {
+          "id": "3458764649666089790",
+          "type": "OUTBOUND",
+          "title": "Restaurant Archived",
+          "elementType": "EVENT"
+        }
+      ],
+      "createsAggregate": false,
+      "triggers": [],
+      "sketched": false,
+      "prototype": {
+        "activeByDefault": false
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "3458764649666089790",
+      "tags": [],
+      "modelContext": "Restaurant Management ",
+      "context": "INTERNAL",
+      "slice": "slice: Archive Restaurant",
+      "title": "Restaurant Archived",
+      "fields": [
+        {
+          "name": "restaurantId",
+          "type": "UUID",
+          "example": "550e8400-e29b-41d4-a716-446655440000",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": false
+        }
+      ],
+      "type": "EVENT",
+      "description": "",
+      "aggregate": "restaurant",
+      "aggregateDependencies": [
+        "restaurant"
+      ],
+      "dependencies": [
+        {
+          "id": "3458764649464864340",
+          "type": "OUTBOUND",
+          "title": "Restaurants",
+          "elementType": "READMODEL"
+        },
+        {
+          "id": "3458764649735416132",
+          "type": "OUTBOUND",
+          "title": "Archived Restaurants",
+          "elementType": "READMODEL"
+        },
+        {
+          "id": "3458764649665862998",
+          "type": "INBOUND",
+          "title": "Archive Restaurant",
+          "elementType": "COMMAND"
+        }
+      ],
+      "createsAggregate": false,
+      "triggers": [],
+      "sketched": false,
+      "prototype": {
+        "activeByDefault": false
+      }
+    }
+  ],
+  "readmodels": [],
+  "screens": [],
+  "screenImages": [],
+  "screenLayouts": [],
+  "processors": [],
+  "tables": [],
+  "specifications": [],
+  "actors": [],
+  "aggregates": [
+    "restaurant"
+  ]
+}

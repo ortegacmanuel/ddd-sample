@@ -1,0 +1,61 @@
+{
+  "id": "3458764649736048518",
+  "status": "Created",
+  "index": 15,
+  "title": "slice: Archived Restaurants SV",
+  "context": "Restaurant Management ",
+  "sliceType": "STATE_VIEW",
+  "commands": [],
+  "events": [],
+  "readmodels": [
+    {
+      "id": "3458764649735416132",
+      "tags": [],
+      "modelContext": "Restaurant Management ",
+      "context": "INTERNAL",
+      "slice": "slice: Archived Restaurants SV",
+      "title": "Archived Restaurants",
+      "fields": [
+        {
+          "name": "restaurantId",
+          "type": "UUID",
+          "example": "550e8400-e29b-41d4-a716-446655440000",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": false
+        }
+      ],
+      "type": "READMODEL",
+      "description": "",
+      "aggregate": "restaurant",
+      "aggregateDependencies": [
+        "restaurant"
+      ],
+      "dependencies": [
+        {
+          "id": "3458764649666089790",
+          "type": "INBOUND",
+          "title": "Restaurant Archived",
+          "elementType": "EVENT"
+        }
+      ],
+      "listElement": true,
+      "createsAggregate": false,
+      "triggers": [],
+      "sketched": false,
+      "prototype": {
+        "activeByDefault": false
+      }
+    }
+  ],
+  "screens": [],
+  "screenImages": [],
+  "screenLayouts": [],
+  "processors": [],
+  "tables": [],
+  "specifications": [],
+  "actors": [],
+  "aggregates": [
+    "restaurant"
+  ]
+}
